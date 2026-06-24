@@ -13,7 +13,7 @@ export function Members() {
     <>
       <div className="row">
         <div className="col-8">
-          <h2>What Should this Page Contain?</h2>
+          <h2>Team members</h2>
           <hr />
           <ul>
             <li>
