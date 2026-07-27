@@ -1,4 +1,6 @@
 import { Inspirations, InspirationLink } from "../components/Inspirations";
+import { Member } from "../components/MemberCard";
+import { MemberGrid } from "../components/MemberGrid";
 
 export function Members() {
   const links: InspirationLink[] = [
@@ -9,40 +11,116 @@ export function Members() {
     { year: 2024, teamName: "Patras", pageName: "team" },
   ];
 
+  const members: Member[] = [
+    {
+      name: "Toine",
+      role: "",
+      photoUrl: "/img/members/",
+      bio: ".",
+    },
+
+    {
+      name: "Jana",
+      role: "",
+      photoUrl: "/img/members/",
+      bio: ".",
+    },
+
+    {
+      name: "Gonzalo",
+      role: "",
+      photoUrl: "/img/members/",
+      bio: ".",
+    },
+
+    {
+      name: "Guul",
+      role: "",
+      photoUrl: "/img/members/",
+      bio: ".",
+    },
+
+    {
+      name: "Helia",
+      role: "",
+      photoUrl: "/img/members/",
+      bio: ".",
+    },
+
+    {
+      name: "Arianna",
+      role: "",
+      photoUrl: "/img/members/",
+      bio: ".",
+    },
+
+    {
+      name: "Deana",
+      role: "",
+      photoUrl: "/img/members/",
+      bio: ".",
+    },
+
+    {
+      name: "Polina",
+      role: "",
+      photoUrl: "/img/members/",
+      bio: ".",
+    },
+    
+    {
+      name: "Claudia",
+      role: "",
+      photoUrl: "/img/members/",
+      bio: ".",
+    },
+
+    {
+      name: "Nataly",
+      role: "",
+      photoUrl: "/img/members/",
+      bio: ".",
+    },
+  
+  ];
+
+  const pis: Member[] = [
+    {
+      name: "Maarten Merkx",
+      role: "Principal Investigator",
+      photoUrl: "/img/members/smith.jpg",
+    },
+  ];
+
+  const others: Member[] = [
+    {
+      name: "Bryan Nathalia",
+      role: "Instructor/PhD Candidate",
+      photoUrl: "/img/members/",
+    },
+
+    {
+      name: "Maik Derks",
+      role: "Instructor/Post Doc",
+      photoUrl: "/img/members/",
+    },
+  ];
+
   return (
     <>
+    {/*
       <div className="row">
         <div className="col-8">
           <h2>Team members</h2>
           <hr />
-          <ul>
-            <li>
-              Include pictures of your teammates, don't forget instructors and
-              advisors!
-            </li>
-            <li>
-              You can add a small biography or a few words from each team
-              member, to tell us what you like, and what motivated you to
-              participate in iGEM.
-            </li>
-            <li>
-              Present your lab environment, your institution, and perhaps
-              glimpses of your city or region.
-            </li>
-            <li>
-              Showcase the expertise and guidance of your instructors and
-              advisors.
-            </li>
-          </ul>
-          <div className="bd-callout bd-callout-info">
-            <strong>Important:</strong> Remember that your wiki will be archived
-            and remain publicly accessible. Be mindful of the personal
-            information you share. Avoid posting sensitive details. Be sure
-            everyone shown in pictures agree to them being shown.
-          </div>
+          Text goes here
         </div>
         <Inspirations inspirationLinkList={links} />
       </div>
+    */}  
+      <MemberGrid title="Team Members" members={members} />
+      <MemberGrid title="PIs" members={pis} />
+      <MemberGrid title="Others: Instructors & Advisors" members={others} />
     </>
   );
 }

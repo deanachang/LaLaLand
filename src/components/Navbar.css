@@ -1,0 +1,22 @@
+  
+/* Nav links (Home, About, etc.) */
+.navbar-nav .nav-link {
+  font-size: 1.15rem;
+}
+
+/* Dropdown toggle text (e.g. folder items) */
+.navbar-nav .dropdown-toggle {
+  font-size: 1.15rem;
+}
+
+/* Dropdown menu items */
+.dropdown-item {
+  font-size: 1.05rem;
+}
+
+
+.navbar-nav .dropdown-toggle {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
