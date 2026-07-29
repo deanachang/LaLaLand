@@ -19,7 +19,13 @@ function Highlighted({ text, query }: { text: string; query: string }) {
         i % 2 === 1 ? (
           <mark
             key={i}
-            style={{ background: '#fff3b0', padding: '0 1px', borderRadius: 2 }}
+            style={{
+              background: '#fde68a',
+              color: '#1a1a1a',
+              padding: '0 1px',
+              borderRadius: 3,
+              fontWeight: 600,
+            }}
           >
             {part}
           </mark>
@@ -42,7 +48,7 @@ interface SearchResult {
 }
 
 const MAX_CONTENT_MATCHES = 5;
-const SNIPPET_RADIUS = 40; // chars of context on each side of the match
+const SNIPPET_RADIUS = 40;
 
 function getSnippet(content: string, keywords: string, query: string): string | null {
   const idx = keywords.indexOf(query);
@@ -61,6 +67,7 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
   const [showResults, setShowResults] = useState(false);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -81,6 +88,7 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
     const trimmed = searchTerm.trim().toLowerCase();
     if (!trimmed) {
       setResults([]);
+      setActiveIndex(-1);
       return;
     }
 
@@ -100,6 +108,7 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
     });
 
     setResults([...titleMatches, ...contentMatches.slice(0, MAX_CONTENT_MATCHES)]);
+    setActiveIndex(-1);
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -110,9 +119,19 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
-      runSearch(query);
+      if (activeIndex >= 0 && results[activeIndex]) {
+        handleResultClick(results[activeIndex].item.path);
+      } else {
+        runSearch(query);
+      }
     } else if (e.key === 'Escape') {
       closePalette();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1 < results.length ? prev + 1 : prev));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev > 0 ? prev - 1 : 0));
     }
   };
 
@@ -130,6 +149,7 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
     setShowResults(false);
     setQuery('');
     setResults([]);
+    setActiveIndex(-1);
   };
 
   const popup = showResults && createPortal(
@@ -137,7 +157,8 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(0,0,0,0.45)',
+        background: 'rgba(15, 15, 20, 0.55)',
+        backdropFilter: 'blur(3px)',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'flex-start',
@@ -148,71 +169,119 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
       <div
         ref={panelRef}
         style={{
-          width: 'min(560px, 90vw)',
-          background: '#fff',
-          borderRadius: 12,
-          boxShadow: '0 12px 40px rgba(0,0,0,0.25)',
+          width: 'min(600px, 90vw)',
+          background: '#ffffff',
+          borderRadius: 16,
+          boxShadow: '0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,0,0,0.05)',
           overflow: 'hidden',
         }}
       >
-        <input
-          ref={inputRef}
-          type="text"
-          value={query}
-          onChange={handleChange}
-          onKeyDown={handleKeyDown}
-          placeholder={placeholder}
-          aria-label="Search wiki"
-          autoFocus
-          className="form-control"
+        <div
           style={{
-            width: '100%',
-            border: 'none',
-            borderBottom: '1px solid #eee',
-            borderRadius: 0,
-            padding: '14px 16px',
-            fontSize: 15,
-            outline: 'none',
-            boxSizing: 'border-box',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            padding: '16px 18px',
+            borderBottom: '1px solid #eef0f2',
           }}
-        />
+        >
+
+          <input
+            ref={inputRef}
+            type="text"
+            value={query}
+            onChange={handleChange}
+            onKeyDown={handleKeyDown}
+            placeholder={placeholder}
+            aria-label="Search wiki"
+            autoFocus
+            style={{
+              flex: 1,
+              border: 'none',
+              padding: 0,
+              fontSize: 16,
+              outline: 'none',
+              background: 'transparent',
+              color: '#1a1a1a',
+            }}
+          />
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#9aa0a6"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            style={{ flexShrink: 0 }}
+          >
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </div>
+
         <ul
-        style={{
+          style={{
             listStyle: 'none',
             margin: 0,
-            padding: '6px',
-            maxHeight: '50vh',
+            padding: query.trim() === '' ? 0 : '8px',
+            maxHeight: '55vh',
             overflowY: 'auto',
-        }}
+          }}
         >
-        {query.trim() === '' ? null : results.length === 0 ? (
-            <li style={{ padding: '10px 12px', color: '#888' }}>
-            No results found.
-            </li>
-        ) : (
-            results.map(({ item, matchType, snippet }, i) => (
+          {query.trim() === '' ? null : results.length === 0 ? (
             <li
+              style={{
+                padding: '32px 16px',
+                color: '#9aa0a6',
+                textAlign: 'center',
+                fontSize: 14,
+              }}
+            >
+              No results for "{query}"
+            </li>
+          ) : (
+            results.map(({ item, matchType, snippet }, i) => (
+              <li
                 key={i}
                 onClick={() => handleResultClick(item.path)}
+                onMouseEnter={() => setActiveIndex(i)}
                 style={{
-                padding: '10px 12px',
-                borderRadius: 8,
-                cursor: 'pointer',
+                  padding: '10px 12px',
+                  borderRadius: 10,
+                  cursor: 'pointer',
+                  background: activeIndex === i ? '#f4f5f7' : 'transparent',
+                  transition: 'background 0.1s ease',
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = '#f1f3f5')}
-                onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
-            >
-                <span>
-                  <Highlighted text={item.title} query={query} />
-                </span>
-                {matchType === 'content' && snippet && (
-                <div style={{ fontSize: 12.5, color: '#888', marginTop: 2, lineHeight: 1.4 }}>
-                    <Highlighted text={snippet} query={query} />
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  {/*
+                  <span style={{ color: '#c1c4c9', fontSize: 13, flexShrink: 0 }}>
+                    {matchType === 'title' ? '📄' : '🔎'}
+                  </span>                  
+                  */}
+
+                  <span style={{ fontSize: 14.5, fontWeight: 500, color: '#1a1a1a' }}>
+                    <Highlighted text={item.title} query={query} />
+                  </span>
                 </div>
+                {matchType === 'content' && snippet && (
+                  <div
+                    style={{
+                      fontSize: 12.5,
+                      color: '#767b83',
+                      marginTop: 4,
+                      marginLeft: 24,
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    <Highlighted text={snippet} query={query} />
+                  </div>
                 )}
-            </li>
+              </li>
             ))
-        )}
+          )}
         </ul>
       </div>
     </div>,
@@ -228,37 +297,45 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
           display: 'flex',
           alignItems: 'center',
           gap: '10px',
-          background: '#fff',
-          border: '2px solid #ddd',
-          borderRadius: '20px',
+          background: '#fafafa',
+          border: '1px solid #e2e4e7',
+          borderRadius: '10px',
           padding: '6px 14px',
           cursor: 'pointer',
           width: '300px',
           height: '40px',
           textAlign: 'left',
+          transition: 'border-color 0.15s ease, background 0.15s ease',
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.borderColor = '#c1c4c9';
+          e.currentTarget.style.background = '#fff';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.borderColor = '#e2e4e7';
+          e.currentTarget.style.background = '#fafafa';
         }}
       >
         <svg
-          width="18"
-          height="18"
+          width="17"
+          height="17"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          style={{ flexShrink: 0, color: '#888' }}
+          style={{ flexShrink: 0, color: '#9aa0a6' }}
         >
           <circle cx="11" cy="11" r="8" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
 
-        <span style={{ color: '#888', fontSize: 14 }}>
+        <span style={{ color: '#9aa0a6', fontSize: 14, flex: 1 }}>
           {placeholder}
         </span>
       </button>
       {popup}
-    </div>    
+    </div>
   );
 }
-

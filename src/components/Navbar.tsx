@@ -9,7 +9,6 @@ import "./Navbar.css";
 
 import { SearchBar } from './SearchBar.tsx';
 import restartLogo from "../assets/trans.png";
-//import restartLogo from "../assets/transparent.png"
 
 export function Navbar() {
   const pages = Pages.map((item, pageIndex) => {
@@ -40,7 +39,10 @@ export function Navbar() {
       const isHome = item.name === "Home"; // adjust match condition if needed
 
       return (
-        <Nav.Link key={`page-${pageIndex}`} as={Link} to={item.path} className="d-flex align-items-center">
+        <Nav.Link 
+          key={`page-${pageIndex}`} 
+          as={Link} to={item.path} 
+          className={`d-flex align-items-center${isHome ? ' home-link' : ''}`}>
           {isHome ? (
             <img
               src={restartLogo}

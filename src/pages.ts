@@ -47,16 +47,6 @@ const Pages: (Page | Folder)[] = [
     path: "/",
     component: Home,
     lead: "Your iGEM Journey Begins Here! We wish you a successful and rewarding season!",
-    //backgroundImage: restartLogo1, 
-  },
-
-  {
-    name: "Team",
-    title: "",
-    path: "/team",
-    component: Members,
-    lead: "",
-    backgroundImage: restartLogo1, // was: "/assets/restart_logo_1.jpg"
   },
 
   {
@@ -198,6 +188,14 @@ const Pages: (Page | Folder)[] = [
       },
     ],
   },
+  {
+    name: "Team",
+    title: "",
+    path: "/team",
+    component: Members,
+    lead: "",
+    backgroundImage: restartLogo1, // was: "/assets/restart_logo_1.jpg"
+  },  
 ];
 
 export default Pages;

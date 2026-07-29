@@ -1,29 +1,118 @@
-  
-/* Nav links (Home, About, etc.) */
-.navbar-nav .nav-link {
-  font-size: 1.15rem;
-  color: #540c1c;
+/* ---------------- Navbar ---------------- */
+
+/*Nav bar rectangle itself i think*/
+.custom-navbar {
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+  padding-top: 0.05rem;
+  padding-bottom: 0.05rem;
 }
 
-/* Dropdown toggle text (e.g. folder items) */
+
+.navbar-nav {
+  align-items: center;
+  gap: 0.5rem; 
+  font-weight: 600;
+}
+
+/* Navigation links */
+.navbar-nav .nav-link,
 .navbar-nav .dropdown-toggle {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
+  color: #540c1c;
+  position: relative;
+  padding: 0.8rem 1rem;
+  transition: color .2s ease;
+  align-self: center;
 }
 
-/* Dropdown menu items */
-.dropdown-item {
-  font-size: 1.05rem;
+/*hover highlight part? inverses the colour (manual) */
+.navbar-nav .nav-link:not(.home-link):hover,
+.navbar-nav .nav-link:not(.home-link):focus,
+.navbar-nav .dropdown:hover > .dropdown-toggle,
+.navbar-nav .dropdown:focus-within > .dropdown-toggle {
+  color: #fdcfd6;
+  background: #aa2a46;
+  border-radius: 8px;
 }
 
-
+/* Make dropdown toggle align exactly like normal nav links */
 .navbar-nav .dropdown-toggle {
   display: flex;
   align-items: center;
   height: 100%;
+  padding: 0.8rem 1rem;
 }
 
-/* Navbar background color */
-.custom-navbar {
-  background-color: #fefefe;
+/* ---------------- Hover Dropdown ---------------- */
+
+.navbar-nav .dropdown {
+  position: relative;
 }
 
+/* Invisible bridge to prevent flickering — widened + taller */
+.navbar-nav .dropdown::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+}
+
+/* Dropdown menu */
+.navbar-nav .dropdown-menu {
+  display: block;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform-origin: top center;
+  transform: translateY(-10px) scaleY(0.96);
+
+  /* Delay on the way OUT only, so diagonal mouse movement doesn't kill it early */
+  transition:
+    opacity .18s ease .08s,
+    transform .18s ease .08s,
+    visibility .18s ease .08s;
+
+  margin-top: 0;
+  border: none;
+  border-radius: 0 0 12px 12px;
+  padding: .5rem;
+  min-width: 220px;
+
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(0,0,0,.2);
+  clip-path: inset(0 -30px -30px -30px);
+}
+
+/* Show on hover — instant, no delay */
+.navbar-nav .dropdown:hover > .dropdown-menu,
+.navbar-nav .dropdown:focus-within > .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scaleY(1);
+  transition-delay: 0s;
+}
+
+/* Dropdown items */
+.dropdown-item {
+  border-radius: 8px;
+  padding: .65rem .9rem;
+  color: #540c1c;
+  transition: background .15s ease, color .15s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: #eec8ce;
+  color: #7a1329;
+}
+
+.dropdown-item:active {
+  background: #fbe2e6;
+  color: #540c1c;
+}

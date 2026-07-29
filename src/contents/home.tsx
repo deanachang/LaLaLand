@@ -1,23 +1,11 @@
-import { Inspirations, InspirationLink } from "../components/Inspirations";
-
 export function Home() {
-  const links: InspirationLink[] = [
-    { year: 2025, teamName: "Brno Czech Republic", pageName: "" },
-    { year: 2025, teamName: "McGill", pageName: "" },
-    { year: 2025, teamName: "GreatBay-SCIE", pageName: "" },
-    { year: 2025, teamName: "EPFL", pageName: "" },
-    { year: 2025, teamName: "Heidelberg", pageName: "" },
-    { year: 2025, teamName: "Uprize-I", pageName: "" },
-    { year: 2025, teamName: "IZJU-China", pageName: "" },
-    { year: 2025, teamName: "Marburg", pageName: "" },
-    { year: 2025, teamName: "Munich", pageName: "" },
-    { year: 2025, teamName: "WageningenUR", pageName: "" },
-  ];
-
   return (
     <>
       <div className="row">
         <div className="col">
+          <p>temporary logo, need circular logo
+            hate this text font?
+          </p>
           <h2>Essential First Steps</h2>
           <hr />
           <p>
@@ -143,7 +131,6 @@ export function Home() {
             </li>
           </ul>
         </div>
-        <Inspirations inspirationLinkList={links} />
       </div>
     </>
   );
