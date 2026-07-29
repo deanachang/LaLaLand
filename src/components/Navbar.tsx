@@ -8,7 +8,8 @@ import Pages from "../pages.ts";
 import "./Navbar.css";
 
 import { SearchBar } from './SearchBar.tsx';
-import restartLogo from "../assets/restart_logo_1.jpg";
+import restartLogo from "../assets/trans.png";
+//import restartLogo from "../assets/transparent.png"
 
 export function Navbar() {
   const pages = Pages.map((item, pageIndex) => {
@@ -44,7 +45,7 @@ export function Navbar() {
             <img
               src={restartLogo}
               alt="Home"
-              style={{ height: "45px" }} // adjust size to fit your navbar
+              style={{ height: "50px" }} // adjust size to fit your navbar
             />
           ) : (
             item.name
@@ -56,7 +57,7 @@ export function Navbar() {
   });
 
   return (
-    <BootstrapNavbar expand="lg" className="bg-body-tertiary" fixed="top">
+    <BootstrapNavbar expand="lg" className="custom-navbar" fixed="top">
       <Container>
         {/*
         <BootstrapNavbar.Brand>

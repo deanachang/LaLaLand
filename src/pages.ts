@@ -1,3 +1,4 @@
+import restartLogo1 from "./assets/restart_logo_1.jpg";
 import {
   Contribution,
   Description,
@@ -35,24 +36,27 @@ class Page implements Base {
   path: string | undefined;
   component: React.FC | undefined;
   lead: string | undefined;
+  backgroundImage?: string; // add this
 }
 
 const Pages: (Page | Folder)[] = [
 
-    {
+  {
     name: "Home",
     title: "RESTART",
     path: "/",
     component: Home,
     lead: "Your iGEM Journey Begins Here! We wish you a successful and rewarding season!",
+    //backgroundImage: restartLogo1, 
   },
 
   {
     name: "Team",
-    title: "Meet Our Team",
+    title: "",
     path: "/team",
     component: Members,
-    lead: "This page is dedicated to introducing the individuals who made our iGEM project possible. Here, you'll find information about our team members, instructors, and advisors.",
+    lead: "",
+    backgroundImage: restartLogo1, // was: "/assets/restart_logo_1.jpg"
   },
 
   {

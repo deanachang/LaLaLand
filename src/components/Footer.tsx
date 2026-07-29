@@ -6,7 +6,20 @@ export function Footer() {
   const teamSlug = stringToSlug(teamName);
 
   return (
-    <footer className="pt-5 pb-5 footer py-5 mt-5 bg-dark text-white">
+    <footer className="pt-5 pb-5 footer py-5 mt-5 bg-dark text-white position-relative">
+            {/* Wave shape divider — sits above the footer, scales with width */}
+      <svg
+        className="position-absolute start-0 w-100"
+        style={{ top: 0, transform: "translateY(-99%)", display: "block" }}
+        viewBox="0 0 1200 120"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,40 C300,100 900,0 1200,60 L1200,120 L0,120 Z"
+          className="text-dark"
+          fill="currentColor"
+        />
+      </svg>
       <div className="container">
         <div className="row mb-4">
           <div className="col-lg-6 col-xs-12">

@@ -7,6 +7,7 @@ export const getPathMapping = () => {
       title: string | undefined;
       component: React.FC;
       lead: string | undefined;
+      backgroundImage: string | undefined; // add this
     };
   }>((map, item) => {
     if ("path" in item && item.path && item.component) {
@@ -15,6 +16,7 @@ export const getPathMapping = () => {
         title: item.title,
         component: item.component,
         lead: item.lead,
+        backgroundImage: item.backgroundImage,
       };
     } else if ("folder" in item && item.folder) {
       item.folder.forEach((page) => {
@@ -24,6 +26,7 @@ export const getPathMapping = () => {
             title: page.title,
             component: page.component,
             lead: page.lead,
+            backgroundImage: page.backgroundImage, // add this
           };
         }
       });

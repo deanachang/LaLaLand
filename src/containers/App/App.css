@@ -1,5 +1,6 @@
 body {
   padding-top: 56px;
+  font-family: "Courier New", Courier, monospace; /*all texts changes to this font*/
 }
 
 .left-aligned {
@@ -11,7 +12,11 @@ body {
 }
 
 .bg-hero {
-  background-color: #45b06cff;
+  background-color: #45b06c; /* fallback */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 40vh; 
 }
 
 /* CALLOUT */
@@ -63,3 +68,5 @@ footer a:hover {
   color: white;
   text-decoration: underline;
 }
+
+

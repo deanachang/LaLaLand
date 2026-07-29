@@ -2,6 +2,7 @@
 /* Nav links (Home, About, etc.) */
 .navbar-nav .nav-link {
   font-size: 1.15rem;
+  color: #540c1c;
 }
 
 /* Dropdown toggle text (e.g. folder items) */
@@ -20,3 +21,9 @@
   align-items: center;
   height: 100%;
 }
+
+/* Navbar background color */
+.custom-navbar {
+  background-color: #fefefe;
+}
+
