@@ -1,9 +1,14 @@
 import { stringToSlug } from "../utils";
+import "./Navbar.css";
+
+
 
 export function Footer() {
   const teamYear = import.meta.env.VITE_TEAM_YEAR;
   const teamName = import.meta.env.VITE_TEAM_NAME;
   const teamSlug = stringToSlug(teamName);
+  const sponsors = ["Sponsor A", "Sponsor B", "Sponsor C", "Sponsor D", "Sponsor E"];
+
 
   return (
     <footer className="pt-5 pb-5 footer py-5 mt-5 bg-dark text-white position-relative">
@@ -11,58 +16,59 @@ export function Footer() {
       <svg
         className="position-absolute start-0 w-100"
         style={{ top: 0, transform: "translateY(-99%)", display: "block" }}
-        viewBox="0 0 1200 120"
+        viewBox="0 0 1200 70"
         preserveAspectRatio="none"
       >
         <path
           d="M0,40 C300,100 900,0 1200,60 L1200,120 L0,120 Z"
           className="text-dark"
-          fill="currentColor"
+          fill="#7d192f"
         />
       </svg>
       <div className="container">
         <div className="row mb-4">
-          <div className="col-lg-6 col-xs-12">
-            <h4 className="mb-3">Footer heading</h4>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam ac
-              ante mollis quam tristique convallis
+          <div className="col-lg-7 col-12 mb-4 mb-lg-0">
+            <h4 className="mb-3">Sponsors</h4>
+
+            <div className="sponsor-carousel">
+              <div className="sponsor-track">
+                {[...sponsors, ...sponsors].map((sponsor, i) => (
+                  <div className="sponsor-item" key={i}>
+                    {sponsor}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+          <div className="col-lg-5 col-12">
+            <div
+              className="p-4"
+              style={{
+                background: "rgb(212, 109, 109)",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+              }}
+            >
+            <h4 className="mb-3">Contact us</h4>
+            <p className="mb-2">
+              <strong>iGEM Team {teamYear}</strong>
+            </p>
+            <p className="mb-2">
+                Technical university of Eindhoven
+            </p>
+            <p className="mb-2">
+              📧 <a href="mailto:igem@tue.nl">igem@tue.nl</a>
+            </p>
+            <p className="mb-0">
+              🌐 <a href="https://igem.tue.nl">igem.tue.nl</a>
             </p>
           </div>
-          <div className="col-lg-3 col-xs-12">
-            <h4 className="mt-lg-0 mt-sm-3">Links</h4>
-            <ul className="m-2 p-2">
-              <li>
-                <a href="#">Lorem ipsum</a>
-              </li>
-              <li>
-                <a href="#">Nam mauris velit</a>
-              </li>
-              <li>
-                <a href="#">Etiam vitae mauris</a>
-              </li>
-              <li>
-                <a href="#">Fusce scelerisque</a>
-              </li>
-              <li>
-                <a href="#">Sed faucibus</a>
-              </li>
-              <li>
-                <a href="#">Mauris efficitur nulla</a>
-              </li>
-            </ul>
-          </div>
-          <div className="col-lg-3 col-xs-12">
-            <h4 className="mt-lg-0 mt-sm-4 mb-3">Contact</h4>
-            <p>22, Lorem ipsum dolor, consectetur adipiscing</p>
-            <p className="mb-0">(541) 754-3010</p>
-            <p>info@hsdf.com</p>
           </div>
         </div>
         <hr />
         {/* The following MUST be on every page: license information and link to the repository on gitlab.igem.org */}
         <div className="row mt-4">
-          <div className="col">
+          <div className="col text-center">
             <p className="mb-0">
               <small>
                 © {teamYear} - Content on this site is licensed under a{" "}

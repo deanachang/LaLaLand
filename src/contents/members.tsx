@@ -79,7 +79,7 @@ export function Members() {
       name: "Nataly",
       role: "",
       photoUrl: "/img/members/",
-      bio: ".",
+      bio: "something",
     },
   
   ];
