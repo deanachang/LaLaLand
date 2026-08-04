@@ -1,13 +1,17 @@
 import { stringToSlug } from "../utils";
 import "./Navbar.css";
 
-
+import restartLogo from "../assets/restart_logo_1.jpg";
+import trial1 from "../assets/trial.jpeg";
 
 export function Footer() {
   const teamYear = import.meta.env.VITE_TEAM_YEAR;
   const teamName = import.meta.env.VITE_TEAM_NAME;
   const teamSlug = stringToSlug(teamName);
-  const sponsors = ["Sponsor A", "Sponsor B", "Sponsor C", "Sponsor D", "Sponsor E"];
+  const sponsors = [
+    {name: "Restart", logo: restartLogo}, 
+    {name: "trial", logo: trial1}, {}
+  ];
 
 
   return (
@@ -26,7 +30,7 @@ export function Footer() {
         />
       </svg>
       <div className="container">
-        <div className="row mb-4">
+        <div className="row mb-4 g-4 g-lg-5">
           <div className="col-lg-7 col-12 mb-4 mb-lg-0">
             <h4 className="mb-3">Sponsors</h4>
 
@@ -34,7 +38,7 @@ export function Footer() {
               <div className="sponsor-track">
                 {[...sponsors, ...sponsors].map((sponsor, i) => (
                   <div className="sponsor-item" key={i}>
-                    {sponsor}
+                    <img src={sponsor.logo} alt={sponsor.name} />
                   </div>
                 ))}
               </div>

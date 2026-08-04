@@ -1,4 +1,4 @@
-import restartLogo1 from "./assets/restart_logo_1.jpg";
+import backgroundL from "./assets/sunset.jpeg";
 import {
   Contribution,
   Description,
@@ -58,6 +58,7 @@ const Pages: (Page | Folder)[] = [
         path: "/description",
         component: Description,
         lead: "Describe how and why you chose your iGEM project.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Engineering",
@@ -65,6 +66,7 @@ const Pages: (Page | Folder)[] = [
         path: "/engineering",
         component: Engineering,
         lead: "Demonstrate engineering success in a technical aspect of your project by going through at least one iteration of the engineering design cycle.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Results",
@@ -72,6 +74,7 @@ const Pages: (Page | Folder)[] = [
         path: "/results",
         component: Results,
         lead: "Present the results of your project, along with a detailed analysis and discussion of their significance. Also outline future plans and reflections on the impact of your project.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Contribution",
@@ -79,6 +82,7 @@ const Pages: (Page | Folder)[] = [
         path: "/contribution",
         component: Contribution,
         lead: "Make a useful contribution for future iGEM teams and document it on this page.",
+        backgroundImage: backgroundL,
       },
     ],
   },
@@ -91,6 +95,7 @@ const Pages: (Page | Folder)[] = [
         path: "/experiments",
         component: Experiments,
         lead: "Describe the research, experiments, and protocols you used in your project. It is designed to provide sufficient information for other teams to replicate our work.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Notebook",
@@ -98,6 +103,7 @@ const Pages: (Page | Folder)[] = [
         path: "/notebook",
         component: Notebook,
         lead: "This serves as a chronological record of your team's progress throughout the season. It documents your daily activities, experiments, discussions, and decisions.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Measurement",
@@ -105,6 +111,7 @@ const Pages: (Page | Folder)[] = [
         path: "/measurement",
         component: Measurement,
         lead: "Synthetic Biology needs great measurement approaches for characterizing parts, and efficient new methods for characterizing many parts at once. Describe your measurement approaches on this page.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Alternative Platform",
@@ -112,6 +119,7 @@ const Pages: (Page | Folder)[] = [
         path: "/alternative-platform",
         component: AlternativePlatform,
         lead: "This award is designed to celebrate exemplary work done in alternative platforms, and covers anything that is not E. coli, S. cerevisiae, and B. subtilis.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Safety and Security",
@@ -119,6 +127,7 @@ const Pages: (Page | Folder)[] = [
         path: "/safety-and-security",
         component: SafetyAndSecurity,
         lead: "Detail the safety and security considerations of your project, adressing potential risks and outlining the measures taken to mitigate them.",
+        backgroundImage: backgroundL,
       },
     ],
   },
@@ -131,6 +140,7 @@ const Pages: (Page | Folder)[] = [
         path: "/model",
         component: Model,
         lead: "Explain your model's assumptions, data, parameters, and results in a way that anyone could understand.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Software",
@@ -138,6 +148,7 @@ const Pages: (Page | Folder)[] = [
         path: "/software",
         component: Software,
         lead: "Software in iGEM should make synthetic biology based on standard parts easier, faster, better or more accessible to our community.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Hardware",
@@ -145,6 +156,7 @@ const Pages: (Page | Folder)[] = [
         path: "/hardware",
         component: Hardware,
         lead: "Hardware in iGEM should make synthetic biology based on standard parts easier, faster, better, or more accessible to our community.",
+        backgroundImage: backgroundL,
       },
     ],
   },
@@ -157,6 +169,7 @@ const Pages: (Page | Folder)[] = [
         path: "/entrepreneurship",
         component: Entrepreneurship,
         lead: "The entrepreneurship award recognizes exceptional effort to build a business case and commercialize an iGEM project.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Human Practices",
@@ -164,6 +177,7 @@ const Pages: (Page | Folder)[] = [
         path: "/human-practices",
         component: HumanPractices,
         lead: "We ask every team to think deeply and creatively about whether their project is responsible and good for the world. Consider how the world affects your work and how your work affects the world.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Education",
@@ -171,6 +185,7 @@ const Pages: (Page | Folder)[] = [
         path: "/education",
         component: Education,
         lead: "Innovative educational tools and outreach activities have the ability to establish a two-way dialogue with new communities by discussing public values and the science behind synthetic biology.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Inclusivity",
@@ -178,6 +193,7 @@ const Pages: (Page | Folder)[] = [
         path: "/inclusivity",
         component: Inclusivity,
         lead: "Every individual, regardless of background or experience, should have an equal opportunity to engage with scientific knowledge and technological development.",
+        backgroundImage: backgroundL,
       },
       {
         name: "Sustainability",
@@ -185,6 +201,7 @@ const Pages: (Page | Folder)[] = [
         path: "/sustainability",
         component: Sustainability,
         lead: "Describe how you have evaluated your project ideas against one or more of the SDGs.",
+        backgroundImage: backgroundL,
       },
     ],
   },
@@ -194,7 +211,7 @@ const Pages: (Page | Folder)[] = [
     path: "/team",
     component: Members,
     lead: "",
-    backgroundImage: restartLogo1, // was: "/assets/restart_logo_1.jpg"
+    backgroundImage: backgroundL,
   },  
 ];
 
