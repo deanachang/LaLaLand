@@ -1,3 +1,8 @@
+.active {
+  font-weight: 600;
+  color: #f54c14;
+}
+
 .software-page {
     display: grid;
 

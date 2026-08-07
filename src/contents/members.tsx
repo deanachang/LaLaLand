@@ -1,16 +1,8 @@
-import { Inspirations, InspirationLink } from "../components/Inspirations";
-import { Member } from "../components/MemberCard";
-import { MemberGrid } from "../components/MemberGrid";
+import TableOfContents from "../components/Sidebar";
+import { Member, MemberCard } from "../components/MemberCard";
+
 
 export function Members() {
-  const links: InspirationLink[] = [
-    { year: 2025, teamName: "McGill", pageName: "team" },
-    { year: 2025, teamName: "EPFL", pageName: "team" },
-    { year: 2024, teamName: "Waseda-Tokyo", pageName: "members" },
-    { year: 2024, teamName: "Aachen", pageName: "team" },
-    { year: 2024, teamName: "Patras", pageName: "team" },
-  ];
-
   const members: Member[] = [
     {
       name: "Toine",
@@ -106,21 +98,32 @@ export function Members() {
     },
   ];
 
+  const sections = [
+    { title: "Team Members", members },
+    { title: "PIs", members: pis },
+    { title: "Instructors & Advisors", members: others },
+  ];
+
   return (
     <>
-    {/*
-      <div className="row">
-        <div className="col-8">
-          <h2>Team members</h2>
-          <hr />
-          Text goes here
-        </div>
-        <Inspirations inspirationLinkList={links} />
-      </div>
-    */}  
-      <MemberGrid title="Team Members" members={members} />
-      <MemberGrid title="PIs" members={pis} />
-      <MemberGrid title="Others: Instructors & Advisors" members={others} />
+    <div style={{ display: "grid", gridTemplateColumns: "220px 1fr", gap: 32 }}>
+      <TableOfContents containerSelector="#content" scrollOffset={80} />
+      <article id="content">
+        {sections.map((section) => (
+          <div key={section.title} className="mb-5">
+            <h3>{section.title}</h3>
+            <hr />
+            <div className="row">
+              {section.members.map((member) => (
+                <MemberCard key={member.name} member={member} />
+              ))}
+            </div>
+          </div>
+        ))}      
+      </article>
+    
+    </div>
+
     </>
   );
 }

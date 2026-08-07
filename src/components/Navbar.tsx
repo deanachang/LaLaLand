@@ -60,7 +60,7 @@ export function Navbar() {
 
   return (
     <BootstrapNavbar expand="lg" className="custom-navbar" fixed="top">
-      <Container>
+      <Container fluid>
         {/*
         <BootstrapNavbar.Brand>
           {import.meta.env.VITE_TEAM_NAME}
