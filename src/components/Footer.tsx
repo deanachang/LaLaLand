@@ -1,78 +1,281 @@
 import { stringToSlug } from "../utils";
-import "./Navbar.css";
-
-import restartLogo from "../assets/restart_logo_1.jpg";
-import trial1 from "../assets/trial.jpeg";
+import "./footer.css";
+import { 
+  FaPhone,
+  FaEnvelope,
+  FaLocationDot,
+  FaInstagram,
+  FaLinkedin,
+ } from "react-icons/fa6";
 
 export function Footer() {
   const teamYear = import.meta.env.VITE_TEAM_YEAR;
   const teamName = import.meta.env.VITE_TEAM_NAME;
   const teamSlug = stringToSlug(teamName);
-  const sponsors = [
-    {name: "Restart", logo: restartLogo}, 
-    {name: "trial", logo: trial1}, {}
-  ];
-
 
   return (
-    <footer className="pt-5 pb-5 footer py-5 mt-5 bg-dark text-white position-relative">
-            {/* Wave shape divider — sits above the footer, scales with width */}
-      <svg
-        className="position-absolute start-0 w-100"
-        style={{ top: 0, transform: "translateY(-99%)", display: "block" }}
-        viewBox="0 0 1200 70"
-        preserveAspectRatio="none"
-      >
-        <path
-          d="M0,40 C300,100 900,0 1200,60 L1200,120 L0,120 Z"
-          className="text-dark"
-          fill="#7d192f"
-        />
-      </svg>
+    <footer className="footer mt-5">
       <div className="container">
-        <div className="row mb-4 g-4 g-lg-5">
-          <div className="col-lg-7 col-12 mb-4 mb-lg-0">
-            <h4 className="mb-3">Sponsors</h4>
+        <div className="row mb-4">
+          <div className="col-12 col-lg-7 footer-left">
+            <div className="footer-team">
+            <h4 className="mb-3">TU EINDHOVEN 2026</h4>
 
-            <div className="sponsor-carousel">
-              <div className="sponsor-track">
-                {[...sponsors, ...sponsors].map((sponsor, i) => (
-                  <div className="sponsor-item" key={i}>
-                    <img src={sponsor.logo} alt={sponsor.name} />
+            <p style={{ fontStyle: "italic", fontSize: "18px" }}>
+              RESTART lives, one organ at a time.
+            </p>
+            </div>
+            <section className="footer-sponsors">
+              <h4>Sponsors</h4>
+
+              <div className="sponsor-carousel">
+                <div className="sponsor-track">
+                  {/* Original sponsor group */}
+                  <div className="sponsor-group">
+                    <a
+                      href="https://www.tue.nl/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/tue.png`} alt="TU Eindhoven"/>
+                    </a>
+
+                    <a
+                      href="https://www.tue.nl/en/research/institutes/institute-for-complex-molecular-systems"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/icms.png`} alt="ICMS"/>
+                    </a>
+
+                    <a 
+                      href="https://www.tue.nl/studeren/tue-innovation-space"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/innospace.jpg`} alt="Innovation Space"/>
+                    </a>
+
+                    <a 
+                      href="https://ufe.tue.nl/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/ufe.png`} alt="UFe"/>
+                    </a>
+
+                    <a 
+                      href="https://www.qiagen.com/us"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/qiagen.png`} alt="QIAGEN"/>
+                    </a>
+
+                    <a 
+                      href="https://livingtechnologies.ewuu.nl/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/CLT.png`} alt="Centre for Living Technologies"/>
+                    </a>
+
+                    <a 
+                      href="https://demcon.com/nl"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/demcon.webp`} alt="Demcon"/>
+                    </a>
+
+                    <a 
+                      href="https://nld.promega.com/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/promega.png`} alt="Promega"/>
+                    </a>
+
+                    <a 
+                      href="https://www.idtdna.com/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/idt.png`} alt="IDT"/>
+                    </a>
                   </div>
-                ))}
+
+                  {/* Identical duplicate group for continuous movement */}
+                  <div className="sponsor-group" aria-hidden="true">
+                    <a
+                      href="https://www.tue.nl/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/tue.png`} alt="TU Eindhoven"/>
+                    </a>
+
+                    <a 
+                      href="https://www.tue.nl/en/research/institutes/institute-for-complex-molecular-systems"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer" 
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/icms.png`} alt="ICMS"/>
+                    </a>
+
+                    <a 
+                      href="https://www.tue.nl/studeren/tue-innovation-space"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/innospace.jpg`} alt="Innovation Space"/>
+                    </a>
+
+                    <a 
+                      href="https://ufe.tue.nl/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/ufe.png`} alt="UFe"/>
+                    </a>
+
+                    <a 
+                      href="https://www.qiagen.com/us"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/qiagen.png`} alt="QIAGEN"/>
+                    </a>
+
+                    <a 
+                      href="https://livingtechnologies.ewuu.nl/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/CLT.png`} alt="Centre for Living Technologies"/>
+                    </a>
+
+                    <a 
+                      href="https://demcon.com/nl"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/demcon.webp`} alt="Demcon"/>
+                    </a>
+
+                    <a 
+                      href="https://nld.promega.com/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/promega.png`} alt="Promega"/>
+                    </a>
+
+                    <a 
+                      href="https://www.idtdna.com/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/idt.png`} alt="IDT"/>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div className="col-12 col-lg-5 footer-contact">
+            <div className="contact-information">
+              <div className="social-icons">
+                <a
+                  className="social-bubble"
+                  href="https://www.instagram.com/igem_eindhoven"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                >
+                  <FaInstagram />
+                </a>
+                <a
+                  className="social-bubble"
+                  href="https://www.linkedin.com/company/igem-tu-eindhoven"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <FaLinkedin />
+                </a>
+                <a
+                  className="social-bubble"
+                  href="https://share.google/84UU3Ux2LcVtXQWqj"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Google Map"
+                >
+                  <FaLocationDot />
+                </a>
+              </div>
+              <h4
+                className="mt-lg-0 mt-sm-3"
+                style={{ textAlign: "center", textTransform: "uppercase" }}
+              >
+                Contact Us!
+              </h4>
+              <div className="contact-details">
+                <div className="contact-row">
+                  <FaPhone className="contact-icon" />
+                  <p>+31 06738289189</p>
+                </div>
+                <div className="contact-row">
+                  <FaEnvelope className="contact-icon" />
+                  <p>igem@tue.nl</p> 
+                </div>
+                <div className="contact-row contact-row-address">
+                  <FaLocationDot className="contact-icon" />
+                  <p>Traverse, De Zaale, Eindhoven</p>
+                </div>
               </div>
             </div>
 
-          </div>
-          <div className="col-lg-5 col-12">
-            <div
-              className="p-4"
-              style={{
-                background: "rgb(212, 109, 109)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
-              }}
-            >
-            <h4 className="mb-3">Contact us</h4>
-            <p className="mb-2">
-              <strong>iGEM Team {teamYear}</strong>
-            </p>
-            <p className="mb-2">
-                Technical university of Eindhoven
-            </p>
-            <p className="mb-2">
-              📧 <a href="mailto:igem@tue.nl">igem@tue.nl</a>
-            </p>
-            <p className="mb-0">
-              🌐 <a href="https://igem.tue.nl">igem.tue.nl</a>
-            </p>
-          </div>
+            <div className="contact-logo">
+              <img
+                src={`${import.meta.env.BASE_URL}images/logo_final.jpg`}
+                alt="TU Eindhoven iGEM 2026 Logo"
+              />
+            </div>
           </div>
         </div>
+        
         <hr />
         {/* The following MUST be on every page: license information and link to the repository on gitlab.igem.org */}
         <div className="row mt-4">
-          <div className="col text-center">
+          <div className="col">
             <p className="mb-0">
               <small>
                 © {teamYear} - Content on this site is licensed under a{" "}
