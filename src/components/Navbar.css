@@ -2,7 +2,7 @@
 
 /*Nav bar rectangle itself i think*/
 .custom-navbar {
-  background-color: #fff;
+  background-color: rgba(255,255,255,0.4);
   box-shadow: 0 2px 10px rgba(0,0,0,.05);
   padding-top: 0.05rem;
   padding-bottom: 0.05rem;

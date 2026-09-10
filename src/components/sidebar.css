@@ -21,7 +21,7 @@
   font-size: 20px;
   font-weight: 600;
   letter-spacing: 2px;
-  color: #d45368;
+  color: #AC2538;
 }
 
 .sidebar-title::before {
@@ -30,7 +30,7 @@
   height: 5px;
   border-radius: 3px;
   margin-right: 5px;
-  background: #c42b3f;
+  background: #AC2538;
 }
 
 .sidebar-list {
@@ -64,8 +64,8 @@
 }
 
 .sidebar-link.active {
-  color: #c33147;
-  background: #fdeced;
+  color: #AC2538;
+  background: #fee7e7;
   font-weight: 600;
 }
 
@@ -85,7 +85,7 @@
 }
 
 .sidebar-link.active .sidebar-dot {
-  background: #a5273a;
+  background: #AC2538;
   transform: scale(1.4);
 }
 

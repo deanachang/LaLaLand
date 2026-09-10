@@ -3,7 +3,7 @@
 .footer {
   margin-top: 80px;
   padding: 50px 5% 25px;
-  background-color: #ca4967;
+  background-color: #AC2538 !important;
   color: white;
 }
 
@@ -159,7 +159,7 @@
   justify-content: center;
 
   background-color: #f5f0df;
-  color: #ca4967;
+  color: #AC2538 !important;
   border-radius: 50%;
 
   font-size: 23px;
