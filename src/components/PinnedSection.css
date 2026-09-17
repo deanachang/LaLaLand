@@ -1,0 +1,14 @@
+/* src/components/PinnedSection.css */
+.pinned-wrapper {
+  position: relative;
+}
+
+.pinned-inner {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
