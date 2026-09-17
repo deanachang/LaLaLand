@@ -60,7 +60,11 @@
 
 .sidebar-link:hover {
   color: #1a1a19;
-  background: #f5f4f2;
+  background: #fee8e7c6;
+}
+
+.sidebar-link:hover .sidebar-dot {
+  background: #c74c5d;
 }
 
 .sidebar-link.active {
@@ -68,6 +72,7 @@
   background: #fee7e7;
   font-weight: 600;
 }
+
 
 .sidebar-label {
   overflow: hidden;

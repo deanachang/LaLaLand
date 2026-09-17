@@ -1,4 +1,5 @@
 import TableOfContents from "../components/Sidebar";
+import "./universal.css";
 
 export function Engineering() {
   return (

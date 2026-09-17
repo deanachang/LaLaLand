@@ -7,8 +7,9 @@ interface HeaderProps {
 export function Header({ title, lead, backgroundImage }: HeaderProps) {
   return (
     <header 
-      className="bg-hero py-4 mb-3" //py = padding y axis (5 is max), mb = margin?
+      className="bg-hero mb-3 mt-4"
       style={backgroundImage ? { backgroundImage: `url(${backgroundImage})` } : undefined}
+      
       >
       <div className="container h-100">
         <div className="row h-100 align-items-center">
