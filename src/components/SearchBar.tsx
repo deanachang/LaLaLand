@@ -1,17 +1,29 @@
-import { useState, ChangeEvent, KeyboardEvent, useEffect, useRef } from 'react';
+import {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  useCallback,
+  type ChangeEvent,
+  type KeyboardEvent,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { searchIndex, SearchItem } from './SearchIndex';
+import { searchPages, tokenize } from './SearchIndex';
+
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent);
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/** Highlights every word of the query inside `text`. */
 function Highlighted({ text, query }: { text: string; query: string }) {
-  const trimmed = query.trim();
-  if (!trimmed) return <>{text}</>;
+  const tokens = tokenize(query).sort((a, b) => b.length - a.length);
+  if (tokens.length === 0) return <>{text}</>;
 
-  const parts = text.split(new RegExp(`(${escapeRegExp(trimmed)})`, 'ig'));
+  // With a capture group, split() puts the matches at the odd indexes.
+  const parts = text.split(new RegExp(`(${tokens.map(escapeRegExp).join('|')})`, 'gi'));
 
   return (
     <>
@@ -41,258 +53,273 @@ interface SearchBarProps {
   placeholder?: string;
 }
 
-interface SearchResult {
-  item: SearchItem;
-  matchType: 'title' | 'content';
-  snippet: string | null;
-}
-
-const MAX_CONTENT_MATCHES = 5;
-const SNIPPET_RADIUS = 40;
-
-function getSnippet(content: string, keywords: string, query: string): string | null {
-  const idx = keywords.indexOf(query);
-  if (idx === -1) return null;
-
-  const start = Math.max(0, idx - SNIPPET_RADIUS);
-  const end = Math.min(content.length, idx + query.length + SNIPPET_RADIUS);
-
-  const prefix = start > 0 ? '…' : '';
-  const suffix = end < content.length ? '…' : '';
-
-  return prefix + content.slice(start, end).trim() + suffix;
-}
-
 export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps) {
-  const [showResults, setShowResults] = useState(false);
+  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<SearchResult[]>([]);
-  const [activeIndex, setActiveIndex] = useState(-1);
+  const [activeIndex, setActiveIndex] = useState(0);
   const navigate = useNavigate();
-  const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  // Only auto-scroll the list for keyboard navigation, not when the mouse hovers a row.
+  const scrollActiveIntoView = useRef(true);
 
+  const hasQuery = query.trim() !== '';
+  const results = useMemo(() => searchPages(query), [query]);
+
+  const openPalette = useCallback(() => {
+    setQuery('');
+    setActiveIndex(0);
+    setOpen(true);
+  }, []);
+
+  const closePalette = useCallback(() => {
+    setOpen(false);
+    setQuery('');
+    setActiveIndex(0);
+  }, []);
+
+  // Cmd/Ctrl + K toggles the palette from anywhere.
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (panelRef.current && !panelRef.current.contains(event.target as Node)) {
-        closePalette();
+    const onKeyDown = (e: globalThis.KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (open) closePalette();
+        else openPalette();
       }
-    }
-    if (showResults) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [showResults]);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open, openPalette, closePalette]);
 
-  const runSearch = (searchTerm: string) => {
-    const trimmed = searchTerm.trim().toLowerCase();
-    if (!trimmed) {
-      setResults([]);
-      setActiveIndex(-1);
-      return;
-    }
+  // Click on the dimmed backdrop closes the palette.
+  useEffect(() => {
+    if (!open) return;
+    const onMouseDown = (e: MouseEvent) => {
+      if (panelRef.current && !panelRef.current.contains(e.target as Node)) closePalette();
+    };
+    document.addEventListener('mousedown', onMouseDown);
+    return () => document.removeEventListener('mousedown', onMouseDown);
+  }, [open, closePalette]);
 
-    const titleMatches: SearchResult[] = [];
-    const contentMatches: SearchResult[] = [];
+  // Keep the highlighted row visible while arrowing through a long list.
+  useEffect(() => {
+    if (!scrollActiveIntoView.current) return;
+    listRef.current
+      ?.querySelector<HTMLElement>('[aria-selected="true"]')
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex, results]);
 
-    searchIndex.forEach((item) => {
-      if (item.title.toLowerCase().includes(trimmed)) {
-        titleMatches.push({ item, matchType: 'title', snippet: null });
-      } else if (item.keywords.includes(trimmed)) {
-        contentMatches.push({
-          item,
-          matchType: 'content',
-          snippet: getSnippet(item.content, item.keywords, trimmed),
-        });
-      }
-    });
-
-    setResults([...titleMatches, ...contentMatches.slice(0, MAX_CONTENT_MATCHES)]);
-    setActiveIndex(-1);
-  };
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setQuery(value);
-    runSearch(value);
-  };
-
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      if (activeIndex >= 0 && results[activeIndex]) {
-        handleResultClick(results[activeIndex].item.path);
-      } else {
-        runSearch(query);
-      }
-    } else if (e.key === 'Escape') {
-      closePalette();
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      setActiveIndex((prev) => (prev + 1 < results.length ? prev + 1 : prev));
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      setActiveIndex((prev) => (prev > 0 ? prev - 1 : 0));
-    }
-  };
-
-  const handleResultClick = (path: string) => {
+  const goTo = (path: string) => {
     navigate(path);
     closePalette();
   };
 
-  const openPalette = () => {
-    setShowResults(true);
-    setTimeout(() => inputRef.current?.focus(), 0);
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    scrollActiveIntoView.current = true;
+    setQuery(e.target.value);
+    setActiveIndex(0);
   };
 
-  const closePalette = () => {
-    setShowResults(false);
-    setQuery('');
-    setResults([]);
-    setActiveIndex(-1);
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing) return; // don't hijack IME input
+
+    switch (e.key) {
+      case 'ArrowDown':
+        e.preventDefault();
+        if (results.length) {
+          scrollActiveIntoView.current = true;
+          setActiveIndex((i) => (i + 1) % results.length);
+        }
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        if (results.length) {
+          scrollActiveIntoView.current = true;
+          setActiveIndex((i) => (i - 1 + results.length) % results.length);
+        }
+        break;
+      case 'Enter': {
+        e.preventDefault();
+        const selected = results[activeIndex];
+        if (selected) goTo(selected.item.path);
+        break;
+      }
+      case 'Escape':
+        e.preventDefault();
+        closePalette();
+        break;
+    }
   };
 
-  const popup = showResults && createPortal(
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        background: 'rgba(15, 15, 20, 0.55)',
-        backdropFilter: 'blur(3px)',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'flex-start',
-        paddingTop: '12vh',
-        zIndex: 2000,
-      }}
-    >
+  const popup =
+    open &&
+    createPortal(
       <div
-        ref={panelRef}
         style={{
-          width: 'min(600px, 90vw)',
-          background: '#ffffff',
-          borderRadius: 16,
-          boxShadow: '0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,0,0,0.05)',
-          overflow: 'hidden',
+          position: 'fixed',
+          inset: 0,
+          background: 'rgba(15, 15, 20, 0.55)',
+          backdropFilter: 'blur(3px)',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'flex-start',
+          paddingTop: '12vh',
+          zIndex: 2000,
         }}
       >
         <div
+          ref={panelRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search"
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 10,
-            padding: '16px 18px',
-            borderBottom: '1px solid #eef0f2',
+            width: 'min(600px, 90vw)',
+            background: '#ffffff',
+            borderRadius: 16,
+            boxShadow: '0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,0,0,0.05)',
+            overflow: 'hidden',
           }}
         >
-
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={handleChange}
-            onKeyDown={handleKeyDown}
-            placeholder={placeholder}
-            aria-label="Search wiki"
-            autoFocus
+          <div
             style={{
-              flex: 1,
-              border: 'none',
-              padding: 0,
-              fontSize: 16,
-              outline: 'none',
-              background: 'transparent',
-              color: '#1a1a1a',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 10,
+              padding: '16px 18px',
+              borderBottom: hasQuery ? '1px solid #eef0f2' : 'none',
             }}
-          />
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#9aa0a6"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ flexShrink: 0 }}
           >
-            <circle cx="11" cy="11" r="8" />
-            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-          </svg>
-        </div>
-
-        <ul
-          style={{
-            listStyle: 'none',
-            margin: 0,
-            padding: query.trim() === '' ? 0 : '8px',
-            maxHeight: '55vh',
-            overflowY: 'auto',
-          }}
-        >
-          {query.trim() === '' ? null : results.length === 0 ? (
-            <li
+            <input
+              type="text"
+              value={query}
+              onChange={handleChange}
+              onKeyDown={handleKeyDown}
+              placeholder={placeholder}
+              aria-label="Search wiki"
+              role="combobox"
+              aria-expanded={hasQuery && results.length > 0}
+              aria-controls="search-results"
+              aria-autocomplete="list"
+              aria-activedescendant={results[activeIndex] ? `search-result-${activeIndex}` : undefined}
+              autoComplete="off"
+              spellCheck={false}
+              autoFocus
               style={{
-                padding: '32px 16px',
-                color: '#9aa0a6',
-                textAlign: 'center',
-                fontSize: 14,
+                flex: 1,
+                border: 'none',
+                padding: 0,
+                fontSize: 16,
+                outline: 'none',
+                background: 'transparent',
+                color: '#1a1a1a',
+              }}
+            />
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#9aa0a6"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              style={{ flexShrink: 0 }}
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </div>
+
+          {hasQuery && (
+            <ul
+              ref={listRef}
+              id="search-results"
+              role="listbox"
+              style={{
+                listStyle: 'none',
+                margin: 0,
+                padding: 8,
+                maxHeight: '55vh',
+                overflowY: 'auto',
               }}
             >
-              No results for "{query}"
-            </li>
-          ) : (
-            results.map(({ item, matchType, snippet }, i) => (
-              <li
-                key={i}
-                onClick={() => handleResultClick(item.path)}
-                onMouseEnter={() => setActiveIndex(i)}
-                style={{
-                  padding: '10px 12px',
-                  borderRadius: 10,
-                  cursor: 'pointer',
-                  background: activeIndex === i ? '#f4f5f7' : 'transparent',
-                  transition: 'background 0.1s ease',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  {/*
-                  <span style={{ color: '#c1c4c9', fontSize: 13, flexShrink: 0 }}>
-                    {matchType === 'title' ? '📄' : '🔎'}
-                  </span>                  
-                  */}
-
-                  <span style={{ fontSize: 14.5, fontWeight: 500, color: '#1a1a1a' }}>
-                    <Highlighted text={item.title} query={query} />
-                  </span>
-                </div>
-                {matchType === 'content' && snippet && (
-                  <div
+              {results.length === 0 ? (
+                <li
+                  style={{
+                    padding: '32px 16px',
+                    color: '#9aa0a6',
+                    textAlign: 'center',
+                    fontSize: 14,
+                  }}
+                >
+                  No results for "{query.trim()}"
+                </li>
+              ) : (
+                results.map(({ item, matchType, snippet }, i) => (
+                  <li
+                    key={item.path}
+                    id={`search-result-${i}`}
+                    role="option"
+                    aria-selected={activeIndex === i}
+                    onClick={() => goTo(item.path)}
+                    onMouseMove={() => {
+                      if (activeIndex !== i) {
+                        scrollActiveIntoView.current = false;
+                        setActiveIndex(i);
+                      }
+                    }}
                     style={{
-                      fontSize: 12.5,
-                      color: '#767b83',
-                      marginTop: 4,
-                      marginLeft: 24,
-                      lineHeight: 1.5,
+                      padding: '10px 12px',
+                      borderRadius: 10,
+                      cursor: 'pointer',
+                      background: activeIndex === i ? '#f4f5f7' : 'transparent',
+                      transition: 'background 0.1s ease',
                     }}
                   >
-                    <Highlighted text={snippet} query={query} />
-                  </div>
-                )}
-              </li>
-            ))
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'baseline',
+                        justifyContent: 'space-between',
+                        gap: 12,
+                      }}
+                    >
+                      <span style={{ fontSize: 14.5, fontWeight: 500, color: '#1a1a1a' }}>
+                        <Highlighted text={item.title} query={query} />
+                      </span>
+                      <span style={{ fontSize: 12, color: '#b0b5bb', flexShrink: 0 }}>{item.path}</span>
+                    </div>
+                    {matchType === 'content' && snippet && (
+                      <div
+                        style={{
+                          fontSize: 12.5,
+                          color: '#767b83',
+                          marginTop: 4,
+                          lineHeight: 1.5,
+                        }}
+                      >
+                        <Highlighted text={snippet} query={query} />
+                      </div>
+                    )}
+                  </li>
+                ))
+              )}
+            </ul>
           )}
-        </ul>
-      </div>
-    </div>,
-    document.body
-  );
+
+        </div>
+      </div>,
+      document.body
+    );
 
   return (
     <div className="search-bar-container">
       <button
+        type="button"
         onClick={openPalette}
         aria-label="Open search"
+        aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -306,6 +333,7 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
           height: '40px',
           textAlign: 'left',
           transition: 'border-color 0.15s ease, background 0.15s ease',
+          marginRight: '1rem',
         }}
         onMouseEnter={(e) => {
           e.currentTarget.style.borderColor = '#c1c4c9';
@@ -326,14 +354,14 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
           strokeLinecap="round"
           strokeLinejoin="round"
           style={{ flexShrink: 0, color: '#9aa0a6' }}
+          aria-hidden="true"
         >
           <circle cx="11" cy="11" r="8" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
 
-        <span style={{ color: '#9aa0a6', fontSize: 14, flex: 1 }}>
-          {placeholder}
-        </span>
+        <span style={{ color: '#9aa0a6', fontSize: 14, flex: 1 }}>{placeholder}</span>
+        <span style={{ color: '#b0b5bb', fontSize: 12 }}>{isMac ? '⌘K' : 'Ctrl K'}</span>
       </button>
       {popup}
     </div>

@@ -4,12 +4,12 @@
   align-self: start;
   max-height: calc(100vh - 100px);
   overflow-y: auto;
-  overflow-x: hidden;
-  width: 240px;
+  overflow-x: auto;
+  width: 100%;
   padding: 4px 20px 24px 4px;
   border-right: 1px solid #ececea;
   font-size: 20px;
-
+  width: 260px;
 
 }
 
@@ -94,3 +94,75 @@
   transform: scale(1.4);
 }
 
+/* Toggle button and backdrop only exist on small screens */
+.sidebar-toggle,
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+
+  /* Sidebar becomes an off-canvas drawer, hidden off to the left */
+  .sidebar {
+    position: fixed;
+    top: 100px;                    /* match your navbar height */
+    left: 0;
+    height: calc(100vh - 100px);
+    max-height: none;
+    max-width: 85vw;
+    padding: 16px 20px 24px 12px;
+    background: #fff;
+    border-right: none;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, .12);
+    z-index: 1020;                 /* below Bootstrap's fixed navbar (1030) */
+
+    transform: translateX(-100%);
+    visibility: hidden;            /* keeps hidden links out of tab order */
+    transition: transform .25s ease, visibility 0s linear .25s;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform .25s ease, visibility 0s;
+  }
+
+  /* Small tab on the left edge to open the drawer */
+  .sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 110px;
+    left: 0;
+    width: 32px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #ececea;
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    background: #fff;
+    color: #AC2538;
+    font-size: 20px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, .08);
+    cursor: pointer;
+    z-index: 1010;
+  }
+
+  /* Dimmed area behind the drawer; clicking it closes the drawer */
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 100px 0 0 0;            /* start below the navbar */
+    background: rgba(0, 0, 0, .3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+    z-index: 1015;
+  }
+
+  .sidebar-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}

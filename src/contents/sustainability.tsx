@@ -4,7 +4,7 @@ import "./universal.css";
 
 export function Sustainability() {
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "220px 1fr", gap: 32 }}>
+    <div>
       <TableOfContents containerSelector="#content" scrollOffset={80} />
 
       <article id="content">

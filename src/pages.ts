@@ -1,23 +1,43 @@
+import sketch from "./assets/sketch1.png"; 
+import proto from "./assets/protp.jpeg";
+import organs from "./assets/organs.jpeg";
+
 import {
-  Contribution,
-  Description,
+  Home, 
+  
+  //Project
+  Description,  
   Engineering,
-  Experiments,
-  Home,
-  HumanPractices,
-  Notebook,
   Results,
-  SafetyAndSecurity,
-  Members,
-  Education,
-  Entrepreneurship,
-  Hardware,
-  Inclusivity,
-  Measurement,
   Model,
-  AlternativePlatform,
+  Contribution,
   Software,
+
+  //Wet Lab
+  Experiments, // not a thing  - is it protocols????
+  Notebook,
+  SafetyAndSecurity, 
+  
+  //HP
+  HumanPractices,
+  Entrepreneurship,
+  Inclusivity,
+  Education,  
   Sustainability,
+
+  //Team
+  Members,
+  Attributions,  
+
+  //PART COLLECTION
+  Parts,
+
+  //-------------------------------------------
+  Measurement, //not a thing
+ //not a thing 
+  //AlternativePlatform,
+  //Hardware,  
+
 } from "./contents";
 
 interface Base {
@@ -34,6 +54,7 @@ class Page implements Base {
   title: string | undefined;
   path: string | undefined;
   component: React.FC | undefined;
+  backgroundImage?: string;
 }
 
 const Pages: (Page | Folder)[] = [
@@ -47,9 +68,23 @@ const Pages: (Page | Folder)[] = [
 
   {
     name: "Team",
-    title: "Meet Our Team",
-    path: "/team",
-    component: Members,
+    folder: [
+      {
+        name: "Members",
+        title: "Meet Our Team",
+        path: "/team",
+        component: Members,
+        backgroundImage: organs,
+      },
+      {
+        name: "Attributions",
+        title: "Attributions",
+        path: "/attributions",
+        component: Attributions,
+        backgroundImage: organs,
+      },
+
+    ],
   },
 
   {
@@ -86,9 +121,10 @@ const Pages: (Page | Folder)[] = [
     folder: [
       {
         name: "Experiments",
-        title: "Experiments",
+        title: "Experiments/protocols",
         path: "/experiments",
         component: Experiments,
+        backgroundImage: sketch,
       },
       {
         name: "Notebook",
@@ -96,23 +132,30 @@ const Pages: (Page | Folder)[] = [
         path: "/notebook",
         component: Notebook,
       },
+
+      {/*      
       {
         name: "Measurement",
         title: "Measurement",
         path: "/measurement",
         component: Measurement,
       },
-      {
-        name: "Alternative Platform",
-        title: "Alternative Platform",
-        path: "/alternative-platform",
-        component: AlternativePlatform,
-      },
+
+        {
+          name: "Alternative Platform",
+          title: "Alternative Platform",
+          path: "/alternative-platform",
+          component: AlternativePlatform,
+        },        
+      
+      */},
+
       {
         name: "Safety and Security",
         title: "Safety and Security",
         path: "/safety-and-security",
         component: SafetyAndSecurity,
+        backgroundImage: proto,
       },
     ],
   },
@@ -131,12 +174,17 @@ const Pages: (Page | Folder)[] = [
         path: "/software",
         component: Software,
       },
-      {
-        name: "Hardware",
-        title: "Hardware",
-        path: "/hardware",
-        component: Hardware,
-      },
+
+      {/*
+        {
+          name: "Hardware",
+          title: "Hardware",
+          path: "/hardware",
+          component: Hardware,
+        },        
+      
+        */},
+
     ],
   },
   {
@@ -174,6 +222,14 @@ const Pages: (Page | Folder)[] = [
       },
     ],
   },
+
+  {
+    name: "Parts Collection",
+    title: "Parts Collection",
+    path: "/parts",
+    component: Parts,
+  },
+
 ];
 
 export default Pages;

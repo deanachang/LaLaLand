@@ -8,8 +8,16 @@ export function Header({ title, lead, backgroundImage }: HeaderProps) {
   return (
     <header 
       className="bg-hero mb-3 mt-4"
-      style={backgroundImage ? { backgroundImage: `url(${backgroundImage})` } : undefined}
-      
+      style={
+          backgroundImage
+            ? {
+                backgroundImage: `url(${backgroundImage})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+              }
+            : undefined
+        }
       >
       <div className="container h-100">
         <div className="row h-100 align-items-center">

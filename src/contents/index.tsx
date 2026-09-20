@@ -1,6 +1,7 @@
 export { Home } from "./home.tsx";
 // Team
 export { Members } from "./members.tsx";
+export { Attributions } from "./attributions.tsx";
 // Project
 export { Description } from "./description.tsx";
 export { Engineering } from "./engineering.tsx";
@@ -22,3 +23,5 @@ export { HumanPractices } from "./human-practices.tsx";
 export { Education } from "./education.tsx";
 export { Inclusivity } from "./inclusivity.tsx";
 export { Sustainability } from "./sustainability.tsx";
+
+export {Parts} from "./parts.tsx";
