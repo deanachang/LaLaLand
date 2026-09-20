@@ -2,7 +2,7 @@
 
 /*Nav bar rectangle itself i think*/
 .custom-navbar {
-  background-color: rgba(255,255,255,0.4);
+  background-color: rgb(255, 243, 238);
   box-shadow: 0 2px 10px rgba(0,0,0,.05);
   padding-top: 0.05rem;
   padding-bottom: 0.05rem;
@@ -118,57 +118,65 @@
 }
 
 
-/*Carousel thing*/
 
-.sponsor-carousel {
-  overflow: hidden;
-  width: 100%;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 10%,
-    black 90%,
-    transparent
-  );
-}
+/* ---------------- Mobile / collapsed navbar ---------------- */
+/* Change 991.98px to match your navbar-expand-* breakpoint
+   (lg = 991.98px, md = 767.98px, xl = 1199.98px) */
+@media (max-width: 991.98px) {
 
-.sponsor-track {
-  display: flex;
-  width: max-content;
-  animation: sponsor-scroll 20s linear infinite;
-}
-
-.sponsor-item {
-  flex: 0 0 auto;
-  width: 200px;      /* fixed box width */
-  height: 120px;       /* fixed box height */
-  margin: 0 1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #fff;   /* optional: helps logos with transparent bg read well on dark footer */
-  border-radius: 8px;
-  padding: 0.75rem;
-}
-
-.sponsor-item img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-@keyframes sponsor-scroll {
-  from {
-    transform: translateX(0);
+  /* Truly hidden (takes no space) until opened by click */
+  .navbar-nav .dropdown-menu {
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
+    clip-path: none;
+    box-shadow: none;
+    background: transparent;
+    border-radius: 0;
+    min-width: 0;
+    padding: 0.25rem 0 0.25rem 1rem; /* slight indent for sub-items */
   }
-  to {
-    transform: translateX(-50%);
+
+  /* Bootstrap adds .show when the toggle is clicked */
+  .navbar-nav .dropdown-menu.show {
+    display: block;
   }
-}
 
+  /* Hover/focus shouldn't force-open it on touch screens */
+  .navbar-nav .dropdown:hover > .dropdown-menu:not(.show),
+  .navbar-nav .dropdown:focus-within > .dropdown-menu:not(.show) {
+    display: block;
+  }
 
-.sponsor-carousel:hover .sponsor-track { 
-  animation-play-state: paused; 
+  /* Hover bridge isn't needed here */
+  .navbar-nav .dropdown::after {
+    display: none;
+  }
+
+  /* Left-align items in the stacked layout */
+  .navbar-nav {
+    align-items: stretch;
+    gap: 0;
+  }
+
+    /* Tighter, consistent spacing for every item, dropdown or not */
+  .navbar-nav .nav-link,
+  .navbar-nav .dropdown-toggle {
+    padding: 0.5rem 1rem;
+    align-self: stretch;
+  }
+
+  /* Push the caret to the right edge on the dropdown item */
+  .navbar-nav .dropdown-toggle {
+    height: auto;
+    justify-content: space-between;
+  }
+
+  /* Remove any extra margin Bootstrap/li adds between items */
+  .navbar-nav .nav-item {
+    margin: 0;
+  }
 }
