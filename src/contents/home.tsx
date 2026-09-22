@@ -1,9 +1,12 @@
 import { PinnedSection } from "../components/PinnedSection.tsx";
 import { AnimatedLine } from "../components/AnimatedLine.tsx";
+import { Hero } from "../components/Hero.tsx";
 
 export function Home() {
   return (
-    <div>
+    <div>      
+      <Hero />
+      
       <p>Normal content up here, scrolls like usual...</p>
 
       <PinnedSection heightMultiplier={3}>

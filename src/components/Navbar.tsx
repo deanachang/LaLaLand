@@ -89,6 +89,7 @@ import "./Navbar.css";
 
 import { SearchBar } from "./SearchBar.tsx";
 import restartLogo from "../assets/trans.png";
+import { EcgProgress } from "./ProgressBar";
 
 export function Navbar() {
   const [expanded, setExpanded] = useState(false);
@@ -180,6 +181,7 @@ export function Navbar() {
           <SearchBar />
         </BootstrapNavbar.Collapse>
       </Container>
+      <EcgProgress />
     </BootstrapNavbar>
   );
 }
