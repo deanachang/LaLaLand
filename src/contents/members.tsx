@@ -40,13 +40,6 @@ export function Members() {
     },
 
     {
-      name: "Arianna",
-      role: "",
-      photoUrl: "/img/members/",
-      bio: ".",
-    },
-
-    {
       name: "Deana",
       role: "",
       photoUrl: "/img/members/",
