@@ -81,6 +81,7 @@ export function Members() {
       name: "Maarten Merkx",
       role: "Principal Investigator",
       photoUrl: "/img/members/smith.jpg",
+      bio: "lol",
     },
   ];
 
@@ -89,12 +90,14 @@ export function Members() {
       name: "Bryan Nathalia",
       role: "Instructor/PhD Candidate",
       photoUrl: "/img/members/",
+      bio: "gg",
     },
 
     {
       name: "Maik Derks",
       role: "Instructor/Post Doc",
       photoUrl: "/img/members/",
+      bio: " ",
     },
   ];
 

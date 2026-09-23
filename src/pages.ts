@@ -1,6 +1,7 @@
 import sketch from "./assets/sketch1.png"; 
 import proto from "./assets/protp.jpeg";
 import organs from "./assets/organs.jpeg";
+import sketchi from "./assets/sketchi.png"
 
 import {
   Home, 
@@ -74,7 +75,7 @@ const Pages: (Page | Folder)[] = [
         title: "Meet Our Team",
         path: "/team",
         component: Members,
-        backgroundImage: organs,
+        backgroundImage: sketchi,
       },
       {
         name: "Attributions",
@@ -133,22 +134,6 @@ const Pages: (Page | Folder)[] = [
         component: Notebook,
       },
 
-      {/*      
-      {
-        name: "Measurement",
-        title: "Measurement",
-        path: "/measurement",
-        component: Measurement,
-      },
-
-        {
-          name: "Alternative Platform",
-          title: "Alternative Platform",
-          path: "/alternative-platform",
-          component: AlternativePlatform,
-        },        
-      
-      */},
 
       {
         name: "Safety and Security",
@@ -174,16 +159,6 @@ const Pages: (Page | Folder)[] = [
         path: "/software",
         component: Software,
       },
-
-      {/*
-        {
-          name: "Hardware",
-          title: "Hardware",
-          path: "/hardware",
-          component: Hardware,
-        },        
-      
-        */},
 
     ],
   },
