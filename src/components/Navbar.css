@@ -219,3 +219,22 @@
 [data-mood="alarm"] .ecg-live { stroke: #E5484D; }
 [data-mood="drug"]  .ecg-live { stroke: #56607A; }
 [data-mood="hope"]  .ecg-live { stroke: #6E56CF; }
+
+
+/* Mobile: search icon on the right, next to the hamburger */
+.navbar-search {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* Desktop: logo, then links, then search on the far right */
+@media (min-width: 992px) {
+  .custom-navbar .navbar-collapse {
+    order: 1;
+  }
+  .custom-navbar .navbar-search {
+    order: 2;
+    margin-left: 0;
+  }
+}

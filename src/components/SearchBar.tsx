@@ -10,11 +10,32 @@ import {
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { searchPages, tokenize } from './SearchIndex';
+import './SearchBar.css';
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent);
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function SearchIcon({ className, size = 18 }: { className?: string; size?: number }) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+  );
 }
 
 /** Highlights every word of the query inside `text`. */
@@ -29,16 +50,7 @@ function Highlighted({ text, query }: { text: string; query: string }) {
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <mark
-            key={i}
-            style={{
-              background: '#fde68a',
-              color: '#1a1a1a',
-              padding: '0 1px',
-              borderRadius: 3,
-              fontWeight: 600,
-            }}
-          >
+          <mark key={i} className="search-highlight">
             {part}
           </mark>
         ) : (
@@ -101,6 +113,16 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
     return () => document.removeEventListener('mousedown', onMouseDown);
   }, [open, closePalette]);
 
+  // Stop the page behind the palette from scrolling (matters most on phones).
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
   // Keep the highlighted row visible while arrowing through a long list.
   useEffect(() => {
     if (!scrollActiveIntoView.current) return;
@@ -154,42 +176,12 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
   const popup =
     open &&
     createPortal(
-      <div
-        style={{
-          position: 'fixed',
-          inset: 0,
-          background: 'rgba(15, 15, 20, 0.55)',
-          backdropFilter: 'blur(3px)',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'flex-start',
-          paddingTop: '12vh',
-          zIndex: 2000,
-        }}
-      >
-        <div
-          ref={panelRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Search"
-          style={{
-            width: 'min(600px, 90vw)',
-            background: '#ffffff',
-            borderRadius: 16,
-            boxShadow: '0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,0,0,0.05)',
-            overflow: 'hidden',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 10,
-              padding: '16px 18px',
-              borderBottom: hasQuery ? '1px solid #eef0f2' : 'none',
-            }}
-          >
+      <div className="search-overlay">
+        <div ref={panelRef} className="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+          <div className={`search-input-row${hasQuery ? ' has-query' : ''}`}>
+            <SearchIcon className="search-input-icon" />
             <input
+              className="search-input"
               type="text"
               value={query}
               onChange={handleChange}
@@ -204,57 +196,17 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
               autoComplete="off"
               spellCheck={false}
               autoFocus
-              style={{
-                flex: 1,
-                border: 'none',
-                padding: 0,
-                fontSize: 16,
-                outline: 'none',
-                background: 'transparent',
-                color: '#1a1a1a',
-              }}
             />
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#9aa0a6"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              style={{ flexShrink: 0 }}
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
+            {/* Only shown on small screens, where there's no Esc key or visible backdrop */}
+            <button type="button" className="search-cancel" onClick={closePalette}>
+              Cancel
+            </button>
           </div>
 
           {hasQuery && (
-            <ul
-              ref={listRef}
-              id="search-results"
-              role="listbox"
-              style={{
-                listStyle: 'none',
-                margin: 0,
-                padding: 8,
-                maxHeight: '55vh',
-                overflowY: 'auto',
-              }}
-            >
+            <ul ref={listRef} id="search-results" role="listbox" className="search-results">
               {results.length === 0 ? (
-                <li
-                  style={{
-                    padding: '32px 16px',
-                    color: '#9aa0a6',
-                    textAlign: 'center',
-                    fontSize: 14,
-                  }}
-                >
-                  No results for "{query.trim()}"
-                </li>
+                <li className="search-empty">No results for "{query.trim()}"</li>
               ) : (
                 results.map(({ item, matchType, snippet }, i) => (
                   <li
@@ -262,6 +214,7 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
                     id={`search-result-${i}`}
                     role="option"
                     aria-selected={activeIndex === i}
+                    className="search-result"
                     onClick={() => goTo(item.path)}
                     onMouseMove={() => {
                       if (activeIndex !== i) {
@@ -269,36 +222,15 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
                         setActiveIndex(i);
                       }
                     }}
-                    style={{
-                      padding: '10px 12px',
-                      borderRadius: 10,
-                      cursor: 'pointer',
-                      background: activeIndex === i ? '#f4f5f7' : 'transparent',
-                      transition: 'background 0.1s ease',
-                    }}
                   >
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'baseline',
-                        justifyContent: 'space-between',
-                        gap: 12,
-                      }}
-                    >
-                      <span style={{ fontSize: 14.5, fontWeight: 500, color: '#1a1a1a' }}>
+                    <div className="search-result-header">
+                      <span className="search-result-title">
                         <Highlighted text={item.title} query={query} />
                       </span>
-                      <span style={{ fontSize: 12, color: '#b0b5bb', flexShrink: 0 }}>{item.path}</span>
+                      <span className="search-result-path">{item.path}</span>
                     </div>
                     {matchType === 'content' && snippet && (
-                      <div
-                        style={{
-                          fontSize: 12.5,
-                          color: '#767b83',
-                          marginTop: 4,
-                          lineHeight: 1.5,
-                        }}
-                      >
+                      <div className="search-result-snippet">
                         <Highlighted text={snippet} query={query} />
                       </div>
                     )}
@@ -307,7 +239,6 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
               )}
             </ul>
           )}
-
         </div>
       </div>,
       document.body
@@ -317,51 +248,14 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
     <div className="search-bar-container">
       <button
         type="button"
+        className="search-trigger"
         onClick={openPalette}
         aria-label="Open search"
         aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '10px',
-          background: '#fafafa',
-          border: '1px solid #e2e4e7',
-          borderRadius: '10px',
-          padding: '6px 14px',
-          cursor: 'pointer',
-          width: '300px',
-          height: '40px',
-          textAlign: 'left',
-          transition: 'border-color 0.15s ease, background 0.15s ease',
-          marginRight: '1rem',
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.borderColor = '#c1c4c9';
-          e.currentTarget.style.background = '#fff';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.borderColor = '#e2e4e7';
-          e.currentTarget.style.background = '#fafafa';
-        }}
       >
-        <svg
-          width="17"
-          height="17"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={{ flexShrink: 0, color: '#9aa0a6' }}
-          aria-hidden="true"
-        >
-          <circle cx="11" cy="11" r="8" />
-          <line x1="21" y1="21" x2="16.65" y2="16.65" />
-        </svg>
-
-        <span style={{ color: '#9aa0a6', fontSize: 14, flex: 1 }}>{placeholder}</span>
-        <span style={{ color: '#b0b5bb', fontSize: 12 }}>{isMac ? '⌘K' : 'Ctrl K'}</span>
+        <SearchIcon className="search-trigger-icon" size={17} />
+        <span className="search-trigger-label">{placeholder}</span>
+        <span className="search-trigger-kbd">{isMac ? '⌘K' : 'Ctrl K'}</span>
       </button>
       {popup}
     </div>

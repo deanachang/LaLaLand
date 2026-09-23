@@ -1,0 +1,256 @@
+/* ============================================================
+   SearchBar
+   Breakpoints: match these to your navbar's breakpoints.
+     ≤ 1024px  → trigger button gets narrower
+     ≤ 768px   → trigger becomes an icon button, palette goes full-screen
+   ============================================================ */
+
+/* ---------- Trigger button (lives in the navbar) ---------- */
+
+.search-bar-container {
+  display: flex;
+  min-width: 0; /* lets it shrink inside a flex navbar */
+}
+
+.search-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 300px;
+  max-width: 100%;
+  height: 40px;
+  margin-right: 1rem;
+  padding: 6px 14px;
+  background: #fafafa;
+  border: 1px solid #e2e4e7;
+  border-radius: 10px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.search-trigger:hover {
+  border-color: #c1c4c9;
+  background: #fff;
+}
+
+.search-trigger:focus-visible {
+  outline: 2px solid #4f7cff;
+  outline-offset: 2px;
+}
+
+.search-trigger-icon {
+  flex-shrink: 0;
+  color: #9aa0a6;
+}
+
+.search-trigger-label {
+  flex: 1;
+  min-width: 0;
+  color: #9aa0a6;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-trigger-kbd {
+  flex-shrink: 0;
+  color: #b0b5bb;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+/* ---------- Overlay + panel ---------- */
+
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 12vh;
+  background: rgba(15, 15, 20, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.search-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(600px, 90vw);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.search-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+}
+
+.search-input-row.has-query {
+  border-bottom: 1px solid #eef0f2;
+}
+
+.search-input-icon {
+  flex-shrink: 0;
+  color: #9aa0a6;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1a1a1a;
+  font: inherit;
+  font-size: 16px; /* 16px+ stops iOS from zooming in on focus */
+}
+
+.search-cancel {
+  display: none; /* shown on small screens only */
+  flex-shrink: 0;
+  padding: 6px 4px;
+  border: none;
+  background: none;
+  color: #4f7cff;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ---------- Results ---------- */
+
+.search-results {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-height: 55vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.search-empty {
+  padding: 32px 16px;
+  color: #9aa0a6;
+  font-size: 14px;
+  text-align: center;
+}
+
+.search-result {
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.search-result[aria-selected='true'] {
+  background: #f4f5f7;
+}
+
+.search-result-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.search-result-title {
+  min-width: 0;
+  color: #1a1a1a;
+  font-size: 14.5px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.search-result-path {
+  flex-shrink: 0;
+  color: #b0b5bb;
+  font-size: 12px;
+}
+
+.search-result-snippet {
+  margin-top: 4px;
+  color: #767b83;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.search-highlight {
+  padding: 0 1px;
+  border-radius: 3px;
+  background: #fde68a;
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Tablets / narrower navbars: shrink the trigger */
+@media (max-width: 1024px) {
+  .search-trigger {
+    width: 220px;
+  }
+}
+
+/* Phones: icon-only trigger, full-screen palette */
+@media (max-width: 768px) {
+  .search-trigger {
+    width: 40px;
+    margin-right: 0.5rem;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .search-trigger-label,
+  .search-trigger-kbd {
+    display: none;
+  }
+
+  .search-overlay {
+    align-items: stretch;
+    padding-top: 0;
+  }
+
+  .search-panel {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .search-input-row {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  }
+
+  .search-cancel {
+    display: block;
+  }
+
+  .search-results {
+    flex: 1;
+    max-height: none;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Stack title and path instead of squeezing them side by side */
+  .search-result-header {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+/* Touch devices have no Cmd/Ctrl+K, so don't advertise it */
+@media (prefers-reduced-motion: reduce) {
+  .search-trigger,
+  .search-result {
+    transition: none;
+  }
+}
