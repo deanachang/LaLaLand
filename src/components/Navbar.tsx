@@ -80,29 +80,34 @@ export function Navbar() {
     }
   });
 
-  return (
-    <BootstrapNavbar
-      ref={navRef}
-      expand="lg"
-      className="custom-navbar"
-      fixed="top"
-      expanded={expanded}
-      onToggle={setExpanded}
-      collapseOnSelect
-    >
-      <Container fluid>
-        {/* Home stays on the bar at all sizes */}
-        <Nav className="flex-row">{homeLink}</Nav>
+return (
+  <BootstrapNavbar
+    ref={navRef}
+    expand="lg"
+    className="custom-navbar"
+    fixed="top"
+    expanded={expanded}
+    onToggle={setExpanded}
+    collapseOnSelect
+  >
+    <Container fluid>
+      {/* Home stays on the bar at all sizes */}
+      <Nav className="flex-row">{homeLink}</Nav>
 
-        <BootstrapNavbar.Toggle aria-controls="basic-navbar-nav" className="ms-auto" />
+      {/* Search stays on the bar at all sizes */}
+      <div className="navbar-search">
+        <SearchBar />
+      </div>
 
-        <BootstrapNavbar.Collapse id="basic-navbar-nav">
-          <Nav className="me-auto">{pages}</Nav>
-          <SearchBar />
-        </BootstrapNavbar.Collapse>
-      </Container>
-      <EcgProgress />
-    </BootstrapNavbar>
-  );
+      {/* ms-auto removed: .navbar-search's margin-left:auto pushes things right now */}
+      <BootstrapNavbar.Toggle aria-controls="basic-navbar-nav" className="ms-2" />
+
+      <BootstrapNavbar.Collapse id="basic-navbar-nav">
+        <Nav className="me-auto">{pages}</Nav>
+      </BootstrapNavbar.Collapse>
+    </Container>
+    <EcgProgress />
+  </BootstrapNavbar>
+);
 
 }

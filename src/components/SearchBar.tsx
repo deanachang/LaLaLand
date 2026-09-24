@@ -227,7 +227,6 @@ export function SearchBar({ placeholder = 'Search our wiki...' }: SearchBarProps
                       <span className="search-result-title">
                         <Highlighted text={item.title} query={query} />
                       </span>
-                      <span className="search-result-path">{item.path}</span>
                     </div>
                     {matchType === 'content' && snippet && (
                       <div className="search-result-snippet">

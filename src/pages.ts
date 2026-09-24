@@ -68,6 +68,119 @@ const Pages: (Page | Folder)[] = [
   },
 
   {
+    name: "Project",
+    folder: [
+      {
+        name: "Description",
+        title: "Project Description",
+        path: "/description",
+        component: Description,
+      },
+      {
+        name: "Engineering",
+        title: "Engineering Success",
+        path: "/engineering",
+        component: Engineering,
+      },
+
+      {
+        name: "Contribution",
+        title: "Contribution",
+        path: "/contribution",
+        component: Contribution,
+      },
+    ],
+  },
+
+  {
+    name: "Lab",
+    folder: [
+      {
+        name: "Notebook",
+        title: "Notebook",
+        path: "/notebook",
+        component: Notebook,
+      },
+
+      {
+        name: "Protocols",
+        title: "Protocols",
+        path: "/experiments",
+        component: Experiments,
+        backgroundImage: sketch,
+      },
+
+      {
+        name: "Safety",
+        title: "Safety",
+        path: "/safety-and-security",
+        component: SafetyAndSecurity,
+        backgroundImage: proto,
+      },
+
+      {
+        name: "Results",
+        title: "Results",
+        path: "/results",
+        component: Results,
+      },
+
+      {
+        name: "Model",
+        title: "Model",
+        path: "/model",
+        component: Model,
+      },
+
+    ],
+  },
+
+  {
+    name: "Human Practices",
+    folder: [
+      {
+        name: "IHP",
+        title: "Human Practices",
+        path: "/human-practices",
+        component: HumanPractices,
+      },
+
+      {
+        name: "Entrepreneurship",
+        title: "Entrepreneurship",
+        path: "/entrepreneurship",
+        component: Entrepreneurship,
+      },
+
+      {
+        name: "Education",
+        title: "Education",
+        path: "/education",
+        component: Education,
+      },
+      {
+        name: "Inclusivity",
+        title: "Diversity and Inclusion",
+        path: "/inclusivity",
+        component: Inclusivity,
+      },
+      {
+        name: "SDGs",
+        title: "Sustainability",
+        path: "/sustainability",
+        component: Sustainability,
+      },
+    ],
+  },
+
+  {
+    name: "Parts Collection",
+    title: "Parts Collection",
+    path: "/parts",
+    component: Parts,
+  },
+
+    {
     name: "Team",
     folder: [
       {
@@ -86,123 +199,6 @@ const Pages: (Page | Folder)[] = [
       },
 
     ],
-  },
-
-  {
-    name: "Project",
-    folder: [
-      {
-        name: "Description",
-        title: "Project Description",
-        path: "/description",
-        component: Description,
-      },
-      {
-        name: "Engineering",
-        title: "Engineering Success",
-        path: "/engineering",
-        component: Engineering,
-      },
-      {
-        name: "Results",
-        title: "Results",
-        path: "/results",
-        component: Results,
-      },
-      {
-        name: "Contribution",
-        title: "Contribution",
-        path: "/contribution",
-        component: Contribution,
-      },
-    ],
-  },
-  {
-    name: "Wet Lab",
-    folder: [
-      {
-        name: "Experiments",
-        title: "Experiments/protocols",
-        path: "/experiments",
-        component: Experiments,
-        backgroundImage: sketch,
-      },
-      {
-        name: "Notebook",
-        title: "Notebook",
-        path: "/notebook",
-        component: Notebook,
-      },
-
-
-      {
-        name: "Safety and Security",
-        title: "Safety and Security",
-        path: "/safety-and-security",
-        component: SafetyAndSecurity,
-        backgroundImage: proto,
-      },
-    ],
-  },
-  {
-    name: "Dry Lab",
-    folder: [
-      {
-        name: "Model",
-        title: "Model",
-        path: "/model",
-        component: Model,
-      },
-      {
-        name: "Software",
-        title: "Software",
-        path: "/software",
-        component: Software,
-      },
-
-    ],
-  },
-  {
-    name: "Engagement",
-    folder: [
-      {
-        name: "Entrepreneurship",
-        title: "Entrepreneurship",
-        path: "/entrepreneurship",
-        component: Entrepreneurship,
-      },
-      {
-        name: "Human Practices",
-        title: "Human Practices",
-        path: "/human-practices",
-        component: HumanPractices,
-      },
-      {
-        name: "Education",
-        title: "Education",
-        path: "/education",
-        component: Education,
-      },
-      {
-        name: "Inclusivity",
-        title: "Diversity and Inclusion",
-        path: "/inclusivity",
-        component: Inclusivity,
-      },
-      {
-        name: "Sustainability",
-        title: "Sustainability",
-        path: "/sustainability",
-        component: Sustainability,
-      },
-    ],
-  },
-
-  {
-    name: "Parts Collection",
-    title: "Parts Collection",
-    path: "/parts",
-    component: Parts,
   },
 
 ];

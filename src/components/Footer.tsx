@@ -17,7 +17,7 @@ export function Footer() {
     <footer className="footer mt-5">
       <div className="container">
         <div className="row mb-4">
-          <div className="col-12 col-lg-7 footer-left">
+          <div className="col-12 footer-left">
             <div className="footer-team">
             <h4 className="mb-3">TU EINDHOVEN 2026</h4>
 

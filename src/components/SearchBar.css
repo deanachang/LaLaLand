@@ -28,6 +28,7 @@
   text-align: left;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
+  width: clamp(180px, 24vw, 320px); /* grows/shrinks with the screen */
 }
 
 .search-trigger:hover {
@@ -170,11 +171,6 @@
   overflow-wrap: anywhere;
 }
 
-.search-result-path {
-  flex-shrink: 0;
-  color: #b0b5bb;
-  font-size: 12px;
-}
 
 .search-result-snippet {
   margin-top: 4px;
@@ -193,64 +189,67 @@
 
 /* ---------- Responsive ---------- */
 
-/* Tablets / narrower navbars: shrink the trigger */
-@media (max-width: 1024px) {
+/* Navbar collapsed (matches navbar expand="lg"): trigger sits next to the hamburger */
+@media (max-width: 991.98px) {
   .search-trigger {
-    width: 220px;
+    width: clamp(150px, 32vw, 260px);
+    margin-right: 0.5rem;
+  }
+
+  .search-trigger-kbd {
+    display: none;
   }
 }
 
-/* Phones: icon-only trigger, full-screen palette */
-@media (max-width: 768px) {
+/* Small phones: icon-only trigger */
+@media (max-width: 480px) {
   .search-trigger {
     width: 40px;
-    margin-right: 0.5rem;
     padding: 0;
     justify-content: center;
   }
 
-  .search-trigger-label,
-  .search-trigger-kbd {
+  .search-trigger-label {
     display: none;
   }
+}
 
+/* Phones: palette stays floating, just near the top and full-width-ish */
+@media (max-width: 768px) {
   .search-overlay {
-    align-items: stretch;
-    padding-top: 0;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 12px;
   }
 
   .search-panel {
     width: 100%;
-    height: 100%;
-    border-radius: 0;
-    box-shadow: none;
+    border-radius: 14px;
   }
 
   .search-input-row {
-    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+    padding: 12px 14px;
   }
 
   .search-cancel {
     display: block;
   }
 
+  /* Leave room for the on-screen keyboard */
   .search-results {
-    flex: 1;
-    max-height: none;
-    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    max-height: 60vh;              /* fallback */
+    max-height: 60dvh;
   }
 
-  /* Stack title and path instead of squeezing them side by side */
   .search-result-header {
-    flex-direction: column;
     gap: 2px;
   }
 }
 
-/* Touch devices have no Cmd/Ctrl+K, so don't advertise it */
 @media (prefers-reduced-motion: reduce) {
   .search-trigger,
-  .search-result {
-    transition: none;
+  .search-result,
+  .search-overlay,
+  .search-panel {
+    transition: border-color 0.15s ease, background 0.15s ease;
+    animation: none;
   }
 }
