@@ -1,69 +1,86 @@
 import TableOfContents from "../components/Sidebar";
 import { Member, MemberCard } from "../components/MemberCard";
+import toinePhoto from "../assets/members/toine.JPG";
+import janaPhoto from "../assets/members/jana.JPG";
+import gonzaloPhoto from "../assets/members/gonzalo.JPG";
+import guulPhoto from "../assets/members/guul.JPG";
+import heliaPhoto from "../assets/members/helia.JPG";
+import deanaPhoto from "../assets/members/deana.JPG";
+import polinaPhoto from "../assets/members/polina.JPG";
+import natalyPhoto from "../assets/members/nataly.JPG";
 
 
 export function Members() {
   const members: Member[] = [
     {
       name: "Toine",
-      role: "",
-      photoUrl: "/img/members/",
+      role: "Team Lead",
+      tags: ["Wetlab"],
+      photoUrl: toinePhoto,
       bio: ".",
     },
 
     {
       name: "Jana",
-      role: "",
-      photoUrl: "/img/members/",
+      role: "Lab Captain",
+      tags: ["Wetlab"],
+      photoUrl: janaPhoto,
       bio: ".",
     },
 
     {
       name: "Gonzalo",
-      role: "",
-      photoUrl: "/img/members/",
+      role: "Lab & Modeling",
+      tags: ["Wetlab", "Drylab"],
+      photoUrl: gonzaloPhoto,
       bio: ".",
     },
 
     {
       name: "Guul",
-      role: "",
-      photoUrl: "/img/members/",
+      role: "Finances",
+      tags: ["Wetlab"],
+      photoUrl: guulPhoto,
       bio: ".",
     },
 
     {
       name: "Helia",
-      role: "",
-      photoUrl: "/img/members/",
+      role: "Human Practices",
+      tags: ["HP"],
+      photoUrl: heliaPhoto,
       bio: ".",
     },
 
     {
       name: "Deana",
-      role: "",
-      photoUrl: "/img/members/",
+      role: "Wiki Developer",
+      tags: ["Software"],
+      photoUrl: deanaPhoto,
       bio: ".",
     },
 
     {
       name: "Polina",
-      role: "",
-      photoUrl: "/img/members/",
+      role: "Public Relations",
+      tags: ["HP"],
+      photoUrl: polinaPhoto,
       bio: ".",
     },
     
     {
       name: "Claudia",
-      role: "",
-      photoUrl: "/img/members/",
+      role: "Entrepreneur",
+      tags: ["HP"],
+      photoUrl: "/assets/members/",
       bio: ".",
     },
 
     {
       name: "Nataly",
-      role: "",
-      photoUrl: "/img/members/",
+      role: "Wiki Developer",
+      tags: ["Software", "Design"],
+      photoUrl: natalyPhoto,
       bio: "something",
     },
   

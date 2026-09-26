@@ -4,6 +4,7 @@ import "./MemberCard.css";
 export interface Member {
   name: string;
   role?: string; // e.g. "Team Captain", "Wet Lab", "Dry Lab"
+  tags?: string[];
   photoUrl: string;
   bio?: string;
 }
@@ -45,6 +46,7 @@ export function MemberCard({ member }: { member: Member }) {
         <div className="flip-card-inner">
           {/* Front */}
           <div className="flip-card-face flip-card-front">
+            <div className="member-card-panel" aria-hidden="true"/>
             <img
               src={member.photoUrl}
               alt=""
@@ -53,6 +55,15 @@ export function MemberCard({ member }: { member: Member }) {
             />
             <h5 className="mb-1">{member.name}</h5>
             {member.role && <p className="text-muted mb-2">{member.role}</p>}
+            {member.tags && member.tags.length > 0 && (
+              <div className="member-tags">
+                {member.tags.map((tag) => (
+                  <span key={tag} className="member-role-tag" data-tag={tag.toLowerCase().replace(/\s+/g, "")}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
             {flippable && <span className="flip-card-hint">Tap to read bio</span>}
           </div>
 
