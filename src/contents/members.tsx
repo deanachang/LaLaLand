@@ -9,11 +9,15 @@ import deanaPhoto from "../assets/members/deana.JPG";
 import polinaPhoto from "../assets/members/polina.JPG";
 import natalyPhoto from "../assets/members/nataly.JPG";
 import ariannaPhoto from "../assets/members/arianna.png";
+import maartenPhoto from "../assets/members/maarten.jpg";
+import tomPhoto from "../assets/members/tom.jpg";
+import lucPhoto from "../assets/members/luc.jpg";
+import wouterPhoto from "../assets/members/wouter.webp";
 
 export function Members() {
   const members: Member[] = [
     {
-      name: "Toine",
+      name: "Toine Rommers",
       role: "Team Lead",
       tags: ["Wetlab"],
       photoUrl: toinePhoto,
@@ -23,17 +27,17 @@ export function Members() {
     },
 
     {
-      name: "Jana",
+      name: "Jana Stojanović",
       role: "Lab Captain",
       tags: ["Wetlab"],
       photoUrl: janaPhoto,
-      bio: ".",
+      bio: "Hi Queens! \n\nI’m Jana, this year’s Lab Captain and proud mother of billions of cells. My main job is looking after my babies (our cells, and occasionally my teammates) and making sure things run smoothly in the lab. \n\nWith a background in chemical engineering and chemistry, iGEM has been a big jump into unfamiliar biology. But the lab has always felt like my safe space, so I was excited to dive in. \n\nWhen I’m not in the lab, I’m probably thinking about what we could try next, following the latest F1 race, discovering a new sport to watch or play, or planning an event or trip with friends and family.",
       email: "j.stojanovic@student.tue.nl",
       linkedinUrl: "https://www.linkedin.com/in/jana-stojanovic-200a27411/",
     },
 
     {
-      name: "Gonzalo",
+      name: "Gonzalo Echanove Navarro",
       role: "Lab & Modeling",
       tags: ["Wetlab", "Drylab"],
       photoUrl: gonzaloPhoto,
@@ -43,7 +47,7 @@ export function Members() {
     },
 
     {
-      name: "Guul",
+      name: "Guul Jansen",
       role: "Finances",
       tags: ["Wetlab"],
       photoUrl: guulPhoto,
@@ -53,7 +57,7 @@ export function Members() {
     },
 
     {
-      name: "Helia",
+      name: "Helia Amini",
       role: "Human Practices",
       tags: ["HP"],
       photoUrl: heliaPhoto,
@@ -63,7 +67,7 @@ export function Members() {
     },
 
     {
-      name: "Deana",
+      name: "Deana (Ting-Yu) Chang",
       role: "Wiki Developer",
       tags: ["Software"],
       photoUrl: deanaPhoto,
@@ -73,7 +77,7 @@ export function Members() {
     },
 
     {
-      name: "Polina",
+      name: "Polina Timofeeva",
       role: "Public Relations",
       tags: ["HP"],
       photoUrl: polinaPhoto,
@@ -83,7 +87,7 @@ export function Members() {
     },
     
     {
-      name: "Claudia",
+      name: "Claudia Vasilache",
       role: "Entrepreneur",
       tags: ["HP"],
       photoUrl: "/assets/members/",
@@ -93,11 +97,11 @@ export function Members() {
     },
 
     {
-      name: "Nataly",
+      name: "Nataly Zheng Wang",
       role: "Wiki Developer",
       tags: ["Software", "Design"],
       photoUrl: natalyPhoto,
-      bio: "something",
+      bio: "Hi! I’m the team’s web developer and illustrator, bringing our project to life through design and storytelling. I’m responsible for building our iGEM wiki and creating the illustrations and animations featured throughout it, from visuals that make complex biomedical concepts accessible to experts and newcomers alike to the artwork that gives our project its unique identity. I love transforming complicated ideas into engaging, intuitive visuals that people can understand at a glance. Creative and detail-oriented, I strive to make every element both visually appealing and meaningful!",
       email: "n.zheng.wang@student.tue.nl",
       linkedinUrl: "https://www.linkedin.com/in/nataly-zheng-wang-9aaa4a37b/",
     },
@@ -107,9 +111,29 @@ export function Members() {
   const pis: Member[] = [
     {
       name: "Maarten Merkx",
-      role: "Principal Investigator",
-      photoUrl: "/img/members/smith.jpg",
-      bio: "lol",
+      role: "Primary PI",
+      photoUrl: maartenPhoto,
+      bio: "Prof. dr. Maarten Merkx is an expert on protein sensors and leads the research group Protein Engineering at Eindhoven University of Technology. Working at the intersection of chemical biology and synthetic biology, he guides innovative research that inspires and supports our project.",
+      email: "M.Merkx@TUE.NL",
+      linkedinUrl: "https://www.linkedin.com/in/maarten-merkx-0576827/",
+    },
+
+    {
+      name: "Tom de Greef",
+      role: "Secondary PI",
+      photoUrl: tomPhoto,
+      bio: "Prof. dr. ir. Tom de Greef is Professor of Synthetic Biology at Eindhoven University of Technology. He is an expert at modelling dynamic systems and designing genetic and protein-based circuits that mimic natural cellular functions.",
+      email: "t.f.a.d.greef@tue.nl",
+      linkedinUrl: "https://www.linkedin.com/in/tom-de-greef-52865676/",
+    },
+
+    {
+      name: "Luc Brunsveld",
+      role: "Secondary PI",
+      photoUrl: lucPhoto,
+      bio: "Prof. dr. ir. Luc Brunsveld's work focuses on chemical biology in the Department of Biomedical Engineering. He leads a research group that combines synthetic chemistry, peptide and protein design, and supramolecular chemistry to understand and modulate protein-protein interactions.",
+      email: "l.brunsveld@tue.nl",
+      linkedinUrl: "",
     },
   ];
 
@@ -119,6 +143,17 @@ export function Members() {
       role: "Instructor/PhD Candidate",
       photoUrl: "/img/members/",
       bio: "gg",
+      email: "b.l.nathalia@tue.nl",
+      linkedinUrl: "https://www.linkedin.com/in/bryan-nathalia/",
+    },
+
+    {
+      name: "Daniel Lorenzo García",
+      role: "Instructor/PhD Candidate",
+      photoUrl: "/img/members/",
+      bio: "gg",
+      email: "d.lorenzo.garcia@tue.nl",
+      linkedinUrl: "",
     },
 
     {
@@ -126,6 +161,8 @@ export function Members() {
       role: "Instructor/Post Doc",
       photoUrl: "/img/members/",
       bio: " ",
+      email: "m.g.n.derks@tue.nl",
+      linkedinUrl: "https://www.linkedin.com/in/maik-derks/",
     },
   ];
 
@@ -135,6 +172,15 @@ export function Members() {
       role: "Previous Lab Member",
       photoUrl: ariannaPhoto,
       bio: "Ciaociaooo, I'm Arianna! I come from a background in Mechanical Engineering. I joined iGEM because I want to bridge the gap between my technical training and the fascinating world of biology. When I'm in the lab mastering new protocols, you can almost certainly find me planning my next trip, as I have a deep passion for travelling and exploring new places!",
+      email: "562685@student.fontys.nl",
+    },
+    {
+      name: "Wouter Langers",
+      role: "External Advisors",
+      photoUrl: wouterPhoto,
+      bio: "As an iGEM alumni and a PhD candidate in Protein Engineering and Biosensing, Wouter complements the team with both strategic insights and practical guidance. We want to specifically thank Wouter for his support to iGEM.",
+      email: "w.m.a.j.langers@tue.nl",
+      linkedinUrl: "https://www.linkedin.com/in/wouterlangers/",
     },
   ];
 
@@ -154,7 +200,7 @@ export function Members() {
           <div key={section.title} className="mb-5">
             <h3>{section.title}</h3>
             <hr />
-            <div className="row">
+            <div className="row member-cards">
               {section.members.map((member, index) => (
                 <MemberCard 
                   key={member.name} 
