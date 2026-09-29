@@ -1,10 +1,9 @@
+import members from "./assets/members-banner.png";
+import sdg from "./assets/sdg-banner.png";
+
 import sketch from "./assets/sketch1.png"; 
 import proto from "./assets/protp.jpeg";
-import organs from "./assets/organs.jpeg";
-import sketchi from "./assets/sketchi.png";
-import num1 from "./assets/banner.png";
 import hp from "./assets/hp.jpg";
-import sdg from "./assets/sdg.png";
 import entre from "./assets/entre.jpg";
 
 import {
@@ -31,8 +30,7 @@ import {
   Sustainability,
 
   //Team
-  Members,
-  Attributions,  
+  Members, 
 
   //PART COLLECTION
   Parts,
@@ -188,25 +186,12 @@ const Pages: (Page | Folder)[] = [
     component: Parts,
   },
 
-    {
-    name: "Team",
-    folder: [
-      {
-        name: "Members",
-        title: "Meet Our Team",
-        path: "/team",
-        component: Members,
-        backgroundImage: num1,
-      },
-      {
-        name: "Attributions",
-        title: "Attributions",
-        path: "/attributions",
-        component: Attributions,
-        backgroundImage: organs,
-      },
-
-    ],
+  {
+    name: "Members",
+    title: "Meet Our Team",
+    path: "/team",
+    component: Members,
+    backgroundImage: members,
   },
 
 ];

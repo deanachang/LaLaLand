@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import TableOfContents from "../components/Sidebar";
 import "./universal.css";
+import "./protocol.css";
 
 type ProtocolProps = {
   title: string;

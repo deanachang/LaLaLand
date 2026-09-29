@@ -40,9 +40,7 @@ const App = () => {
               element={
                 <>
                   {path !== "/" && <Header title={title || ""} lead={lead || ""} backgroundImage={backgroundImage} />}
-                  <div className="container">
                     <Component />
-                  </div>
                 </>
               }
             />
