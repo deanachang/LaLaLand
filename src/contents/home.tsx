@@ -1,24 +1,24 @@
+// src/pages/Home.tsx
 import { PinnedSection } from "../components/PinnedSection.tsx";
 import { Hero } from "../components/Hero.tsx";
 
+
 export function Home() {
   return (
-    <div>      
+    <div>
       <Hero />
-      
-      <p>Normal content up here, scrolls like usual...</p>
 
-      <PinnedSection heightMultiplier={3}>
-        {(progress) => (
-          <div
-            style={{
-              opacity: progress,
-              transform: `translateY(${(1 - progress) * 60}px) scale(${0.9 + progress * 0.1})`,
-            }}
-          >
+      <PinnedSection heightMultiplier={3} className="theme-graft">
+        <p>Every donor is a second chance at life. </p>
+        <p>...But the body doesn’t always see it that way </p>
+      </PinnedSection>
 
-          </div>
-        )}
+      <PinnedSection heightMultiplier={3} className="theme-teal">
+        <p>next part</p>
+      </PinnedSection>
+
+      <PinnedSection heightMultiplier={3} className="theme-ink">
+        <p>next part</p>
       </PinnedSection>
 
       <p>Normal content continues after it releases...</p>

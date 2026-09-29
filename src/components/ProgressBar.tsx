@@ -91,7 +91,7 @@ export function EcgProgress() {
 
     return(
         <svg ref={svgRef} className="ecg-progress" aria-hidden="true">
-            <path ref={trackRef} className="ecg-track" />
+            <path ref={trackRef} className="ecg-track"  />
             <path ref={liveRef} className="ecg-live" pathLength={1} />
         </svg>
     );

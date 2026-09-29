@@ -1,14 +1,37 @@
 /* src/components/PinnedSection.css */
 .pinned-wrapper {
   position: relative;
+  /* defaults, overridden per section via the background/color props */
+  --pin-bg: transparent;
+  --pin-fg: inherit;
 }
 
 .pinned-inner {
   position: sticky;
   top: 0;
-  height: 100vh;
+  height: 100svh;
+  background: var(--pin-bg);
+  color: var(--pin-fg);
+  /* smooths the jump when two sections have different colours */
+  transition: background 400ms ease;
+}
+
+.pinned-inner.is-clipped {
   overflow: hidden;
+}
+
+.pinned-inner.is-centered {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* optional named themes, if you'd rather not pass hex codes everywhere */
+.theme-teal   { --pin-bg: #0b3b3c; --pin-fg: #eafaf6; }
+.theme-sand   { --pin-bg: #f3ece1; --pin-fg: #2a2117; }
+.theme-ink    { --pin-bg: #101014; --pin-fg: #f5f5f7; }
+.theme-graft  { --pin-bg: linear-gradient(180deg, #0b3b3c 0%, #123a52 100%); --pin-fg: #eafaf6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pinned-inner { transition: none; }
 }
