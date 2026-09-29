@@ -1,7 +1,11 @@
 import sketch from "./assets/sketch1.png"; 
 import proto from "./assets/protp.jpeg";
 import organs from "./assets/organs.jpeg";
-import sketchi from "./assets/sketchi.png"
+import sketchi from "./assets/sketchi.png";
+import num1 from "./assets/banner.png";
+import hp from "./assets/hp.jpg";
+import sdg from "./assets/sdg.png";
+import entre from "./assets/entre.jpg";
 
 import {
   Home, 
@@ -143,6 +147,7 @@ const Pages: (Page | Folder)[] = [
         title: "Human Practices",
         path: "/human-practices",
         component: HumanPractices,
+        backgroundImage: hp,
       },
 
       {
@@ -150,6 +155,7 @@ const Pages: (Page | Folder)[] = [
         title: "Entrepreneurship",
         path: "/entrepreneurship",
         component: Entrepreneurship,
+        backgroundImage: entre,
       },
 
       {
@@ -166,9 +172,11 @@ const Pages: (Page | Folder)[] = [
       },
       {
         name: "SDGs",
-        title: "Sustainability",
+        title: "SDGs",
         path: "/sustainability",
         component: Sustainability,
+        backgroundImage: sdg,
+
       },
     ],
   },
@@ -188,7 +196,7 @@ const Pages: (Page | Folder)[] = [
         title: "Meet Our Team",
         path: "/team",
         component: Members,
-        backgroundImage: sketchi,
+        backgroundImage: num1,
       },
       {
         name: "Attributions",
