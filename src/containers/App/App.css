@@ -90,3 +90,134 @@ footer a:hover {
   color: white;
   text-decoration: underline;
 }
+
+/* Team memories carousel */
+.team-memories {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.memories-intro {
+  color: #616773;
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  margin-bottom: 1.5rem;
+}
+
+.memories-carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(16px, 2vw, 28px);
+  background: #e1eef9;
+  box-shadow: 0 12px 30px rgba(47, 58, 74, 0.12);
+}
+
+.memories-slide {
+  margin: 0;
+}
+
+.memories-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+}
+
+.memories-caption {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  background: #faefe0;
+}
+
+.memories-count {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #a1324c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.memories-caption p {
+  margin: 0;
+  color: #343b46;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+
+.memories-arrow {
+  position: absolute;
+  top: 1rem;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 5vw, 52px);
+  height: clamp(44px, 5vw, 52px);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #a1324c;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.memories-prev {
+  left: 1rem;
+}
+
+.memories-next {
+  right: 1rem;
+}
+
+.memories-arrow:hover {
+  background: #faefe0;
+}
+
+.memories-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.memories-dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.memories-dot::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b5bdc6;
+}
+
+.memories-dot.is-active::before {
+  width: 24px;
+  border-radius: 10px;
+  background: #ca4967;
+}
+
+.memories-arrow:focus-visible,
+.memories-dot:focus-visible {
+  outline: 3px solid #a1324c;
+  outline-offset: 3px;
+}
+
+.memories-arrow svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

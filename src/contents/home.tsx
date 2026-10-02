@@ -1,12 +1,14 @@
 // src/pages/Home.tsx
 import { PinnedSection } from "../components/PinnedSection.tsx";
 import { Hero } from "../components/Hero.tsx";
+import { Problem } from "../components/Problem";
 
 
 export function Home() {
   return (
     <div>
       <Hero />
+      <Problem />
 
       <PinnedSection heightMultiplier={3} className="theme-graft">
         <div className="container">

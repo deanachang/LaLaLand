@@ -1,0 +1,553 @@
+/* ---------- Tweak the whole look from here ---------- */
+.home-problem {
+    --nav-h: 93px; /* height of your wiki navbar */
+    --problem-bg: #fcf4e9;
+    --problem-panel: #AC2538;
+    --problem-text: #0A1750;
+    --problem-muted: rgba(244, 247, 251, 0.7);
+    --dot-idle: rgba(255, 255, 255, 0.22);
+    --dot-dim: rgba(255, 255, 255, 0.07);
+
+    /* One spacing scale that shrinks with both screen width and height */
+    --gap: clamp(0.75rem, min(2.5vw, 3vh), 2rem);
+
+    position: relative;
+    height: 800vh; /* longer = slower scroll through everything */
+    background: var(--problem-bg);
+    color: var(--problem-text);
+}
+
+.home-problem-screen {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100vh - var(--nav-h));
+    height: calc(100dvh - var(--nav-h));
+    overflow: hidden;
+}
+
+/* ---------- Frames ---------- */
+.problem-frame {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding: calc(var(--gap) * 1.5) var(--gap) var(--gap);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.problem-frame.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ---------- Text lines ---------- */
+.problem-text {
+    position: relative;
+    z-index: 100;
+    flex: none;
+    width: 100%;
+    max-width: 52rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.problem-line {
+    margin: 0;
+    /* scales with width AND height, so short laptop screens don't get huge text */
+    font-size: clamp(1.15rem, min(3.2vw, 4.4vh), 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.problem-line + .problem-line {
+    margin-top: 0.35em;
+}
+
+.problem-line-2,
+.problem-line-4 {
+    font-weight: 400;
+    color: var(--problem-muted);
+}
+
+.problem-line.in {
+    opacity: 1;
+    transform: none;
+}
+
+/* =========================================================
+   FRAME 1 — map + side panel
+   ========================================================= */
+.map-layout {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(240px, 26vw, 340px);
+    grid-template-rows: minmax(0, 1fr);
+    gap: calc(var(--gap) * 1.5);
+    align-items: center;
+    opacity: 0;
+    transform: scale(0.97);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.map-layout.in {
+    opacity: 1;
+    transform: none;
+}
+
+/* The map always fits inside this box, whatever the screen shape */
+.map-area {
+    height: 100%;
+    min-height: 0;
+    container-type: size;
+    display: grid;
+    place-items: center;
+}
+
+.world-map {
+    position: relative;
+    width: min(100cqw, 100cqh * var(--ratio));
+    aspect-ratio: var(--ratio);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.world-map.is-hovering {
+    cursor: pointer;
+}
+
+/* Placeholder dot map */
+.world-map-dots {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.continent circle {
+    fill: var(--dot-idle);
+    transition: fill 0.4s ease;
+}
+
+.world-map .continent.hover circle {
+    fill: color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+.world-map.has-active .continent:not(.lit):not(.hover) circle {
+    fill: var(--dot-dim);
+}
+
+.world-map .continent.lit circle {
+    fill: var(--c);
+}
+
+.continent.lit {
+    filter: drop-shadow(0 0 1.5px var(--c));
+}
+
+/* Hand-drawn map layers (all the same size, stacked) */
+.map-base,
+.continent-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.continent-art {
+    transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.world-map.has-active .continent-art {
+    opacity: 0.25;
+    filter: grayscale(1);
+}
+
+.world-map .continent-art.hover {
+    opacity: 1;
+    filter: brightness(1.15);
+}
+
+.world-map .continent-art.lit {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px var(--c)) brightness(1.05);
+}
+
+/* Side panel */
+.map-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    max-height: 100%;
+    min-height: 0;
+    padding: calc(var(--gap) * 1.2);
+    border-radius: 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+    background: var(--problem-panel);
+    transition: border-color 0.4s ease;
+}
+
+.map-panel-stats {
+    animation: panel-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes panel-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.map-panel-name {
+    margin: 0 0 0.5rem;
+    font-size: clamp(0.95rem, min(1.4vw, 2.2vh), 1.15rem);
+    font-weight: 600;
+    color: var(--c);
+}
+
+.map-stat + .map-stat {
+    margin-top: calc(var(--gap) * 0.8);
+}
+
+.map-stat-value {
+    display: block;
+    font-size: clamp(1.6rem, min(3.2vw, 5vh), 2.6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.map-stat-label {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: clamp(0.8rem, min(1vw, 1.8vh), 0.95rem);
+    line-height: 1.4;
+    color: var(--problem-muted);
+}
+
+.map-hint {
+    margin: auto 0 0;
+    font-size: 0.8rem;
+    color: var(--problem-muted);
+}
+
+.map-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.map-chip {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--problem-text);
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.map-chip:hover {
+    background: color-mix(in srgb, var(--c) 18%, transparent);
+}
+
+.map-chip.active {
+    background: var(--c);
+    color: #15172a;
+    font-weight: 600;
+}
+
+.map-chip:focus-visible {
+    outline: 2px solid var(--c);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   FRAME 2 — box + pills
+   ========================================================= */
+.problem-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    container-type: size; /* pills measure themselves against this box, not the whole window */
+}
+
+.problem-frame-2::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 60%, transparent 35%, rgba(0, 0, 0, 0.65));
+    opacity: var(--pile, 0);
+    transition: opacity 0.4s ease;
+}
+
+.problem-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: clamp(110px, min(18vw, 26vh), 240px);
+    height: auto;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.problem-box.in {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.problem-box.rattle {
+    animation: box-rattle 0.35s ease;
+}
+
+@keyframes box-rattle {
+    0%   { rotate: 0deg; }
+    25%  { rotate: -4deg; }
+    50%  { rotate: 5deg; }
+    75%  { rotate: -2deg; }
+    100% { rotate: 0deg; }
+}
+
+.pill {
+    /* Half a pill's size, so it stops at the edge instead of crossing it */
+    --pill-w: clamp(104px, min(13vw, 17vh), 180px);
+    --half-w: calc(var(--pill-w) * 0.62);
+    --half-h: calc(var(--pill-w) * 0.42);
+
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: var(--z);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) translate(0, 0) rotate(0deg) scale(0.2);
+    transition:
+        transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.25s ease;
+}
+
+.pill.in {
+    opacity: 1;
+    transform:
+        translate(-50%, -50%)
+        translate(
+            clamp(calc(var(--half-w) - 50cqw), calc(var(--x) * 1cqw), calc(50cqw - var(--half-w))),
+            clamp(calc(var(--half-h) - 50cqh), calc(var(--y) * 1cqh), calc(50cqh - var(--half-h)))
+        )
+        rotate(calc(var(--r) * 1deg))
+        scale(var(--s));
+}
+
+.pill-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    animation: pill-float 3.2s ease-in-out infinite alternate;
+    animation-delay: calc(var(--float-delay) * -1s);
+}
+
+@keyframes pill-float {
+    from { translate: 0 -4px; }
+    to   { translate: 0 4px; }
+}
+
+.pill-shape {
+    position: relative;
+    display: flex;
+    width: var(--pill-w);
+    aspect-ratio: 2.8 / 1;
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow:
+        0 12px 24px rgba(0, 0, 0, 0.35),
+        inset 0 -5px 0 rgba(0, 0, 0, 0.12);
+}
+
+.pill-half {
+    flex: 1;
+}
+
+.pill-half.a {
+    background: var(--a);
+    box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.15);
+}
+
+.pill-half.b {
+    background: var(--b);
+}
+
+.pill-shape::after {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: 12%;
+    right: 12%;
+    height: 26%;
+    border-radius: 999px;
+    background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+}
+
+.pill-shape:has(.pill-art) {
+    overflow: visible;
+    box-shadow: none;
+}
+
+.pill-shape:has(.pill-art)::after {
+    display: none;
+}
+
+.pill-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+}
+
+.pill-value {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: 0 0.6rem;
+    font-size: calc(var(--pill-w) * 0.115);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #15172a;
+    white-space: nowrap;
+}
+
+.pill-label {
+    max-width: calc(var(--pill-w) * 1.15);
+    padding: 0.3rem 0.55rem;
+    border-radius: 0.5rem;
+    background: rgba(14, 27, 44, 0.78);
+    backdrop-filter: blur(4px);
+    font-size: clamp(0.66rem, min(0.85vw, 1.4vh), 0.82rem);
+    line-height: 1.3;
+    text-align: center;
+    color: var(--problem-muted);
+}
+
+/* ---------- Tablets & phones: panel goes under the map ---------- */
+@media (max-width: 800px) {
+    .map-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(0, 1fr) auto;
+        align-items: stretch;
+    }
+
+    .map-panel {
+        gap: 0.6rem;
+        padding: 0.9rem 1rem;
+    }
+
+    .map-hint {
+        display: none;
+    }
+
+    .map-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .map-chip {
+        flex: none;
+    }
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .problem-line,
+    .map-layout,
+    .problem-box,
+    .pill {
+        transition: opacity 0.3s ease;
+    }
+
+    .pill-body,
+    .map-panel-stats,
+    .problem-box.rattle {
+        animation: none;
+    }
+}
+
+/* ===== Colors: one variable per element ===== */
+.home-problem {
+    --color-line-1: #121a4d;          
+    --color-line-2: #121a4d;        
+    --color-line-3: #121a4d;       
+    --color-line-4: #5b6386;      
+
+    --color-panel-name: #ffd5cf;   
+    --color-stat-value: #ffffff;      
+    --color-stat-label: #ffe9e6;  
+    --color-hint: #ffd5cf;       
+    --color-chip-text: #ffffff;  
+    --color-chip-active-text: #121a4d;
+
+    --color-pill-label: #121a4d;      /* text under each pill */
+    --color-pill-label-bg: rgba(255, 255, 255, 0.85);
+
+    /* Map dots, darker so they show on a light background */
+    --dot-idle: rgba(18, 26, 77, 0.2);
+    --dot-dim: rgba(18, 26, 77, 0.07);
+}
+
+.problem-line-1 { color: var(--color-line-1); }
+.problem-line-2 { color: var(--color-line-2); }
+.problem-line-3 { color: var(--color-line-3); }
+.problem-line-4 { color: var(--color-line-4); }
+
+.map-panel-name { color: var(--color-panel-name); }
+.map-stat-value { color: var(--color-stat-value); }
+.map-stat-label { color: var(--color-stat-label); }
+.map-hint { color: var(--color-hint); }
+.map-chip { color: var(--color-chip-text); }
+.map-chip.active { color: var(--color-chip-active-text); }
+
+.problem-line {
+    font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+
+.problem-line-1,
+.problem-line-3 {
+    font-size: clamp(1.4rem, min(4vw, 5.5vh), 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+
+.problem-line-2,
+.problem-line-4 {
+    font-size: clamp(1rem, min(2.2vw, 3.2vh), 1.6rem);
+    font-weight: 600;
+    letter-spacing: 0;
+    margin-top: 0.6em;
+}
+
+.pill-label {
+    color: var(--color-pill-label);
+    background: var(--color-pill-label-bg);
+}

@@ -3,7 +3,7 @@ import "./Hero.css";
 
 const QUESTION = "What if we could make life after transplantation a little easier?";
 const WORDS = QUESTION.split(" "); //cuts sentence into words
-const LETTERS = "RESTART".split(" "); //cuts word into letters
+const LETTERS = "RESTART".split(""); //cuts word into letters
 
 function between(value: number, start: number, end: number) {
     let result = (value - start) / (end - start);

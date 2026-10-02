@@ -308,7 +308,7 @@
 .member-back-topline {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: clamp(8px, 0.8vw, 12px);
 
   margin-bottom: clamp(16px, 1.6vw, 24px);
@@ -328,6 +328,7 @@
   font-size: clamp(0.6rem, 0.5rem + 0.2vw, 0.75rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  text-align: right;
 }
 
 .member-back-header .member-name {

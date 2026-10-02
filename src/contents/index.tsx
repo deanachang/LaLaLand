@@ -6,6 +6,7 @@ export { Description } from "./description.tsx";
 export { Engineering } from "./engineering.tsx";
 export { Results } from "./results.tsx";
 export { Contribution } from "./contribution.tsx";
+export { Implementation } from "./implementation.tsx";
 // Wet Lab
 export { Experiments } from "./experiments.tsx";
 export { Notebook } from "./notebook.tsx";

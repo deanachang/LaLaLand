@@ -1,3 +1,4 @@
+import { useState } from "react";
 import TableOfContents from "../components/Sidebar";
 import { Member, MemberCard } from "../components/MemberCard";
 import toinePhoto from "../assets/members/toine.JPG";
@@ -13,6 +14,121 @@ import maartenPhoto from "../assets/members/maarten.jpg";
 import tomPhoto from "../assets/members/tom.jpg";
 import lucPhoto from "../assets/members/luc.jpg";
 import wouterPhoto from "../assets/members/wouter.webp";
+import daniPhoto from "../assets/members/dani.jpeg"
+import maikPhoto from "../assets/members/maik.jpeg"
+import bryanPhoto from "../assets/members/bryan.jpeg"
+import memory1 from "../assets/members/memory1.jpeg";
+import memory2 from "../assets/members/memory2.jpg";
+import memory3 from "../assets/members/memory3.jpg";
+import memory4 from "../assets/members/memory4.jpg";
+import memory5 from "../assets/members/memory5.jpg";
+import memory6 from "../assets/members/memory6.jpg";
+
+const memories = [
+  {
+    photo: memory1,
+    caption: "Our first ever team picture!",
+    alt: "Our first ever team picture!",
+  },
+  {
+    photo: memory2,
+    caption: "Toine and Guul at TU/e contest.",
+    alt: "Toine and Guul posing at TU/e contest.",
+  },
+  {
+    photo: memory3,
+    caption: "Our team at the BFH Hamburg meetup!",
+    alt: "Our team at the BFH Hamburg meetup!",
+  },
+  {
+    photo: memory4,
+    caption: "We won 2nd-Runner-Up at TU/e Contest!!",
+    alt: "Jana and Deana holding the 2nd-Runner-Up trophy at TU/e Contest.",
+  },
+  {
+    photo: memory5,
+    caption: "The team right before they announced the winners for TU/e contest!",
+    alt: "The team right before they announced the winners for TU/e contest!",
+  },
+];
+
+function MemoriesCarousel() {
+  const [current, setCurrent] = useState(0);
+  const memory = memories[current];
+
+  function changePhoto(direction: number) {
+    setCurrent((previous) =>
+      (previous + direction + memories.length) % memories.length
+    );
+  }
+
+  return (
+    <section
+      className="team-memories"
+      aria-labelledby="memories-heading"
+      aria-roledescription="carousel"
+    >
+      <h3 id="memories-heading">Our Memories Together</h3>
+      <hr />
+
+      <p className="memories-intro">
+        A little glimpse into the people, places, and moments behind RESTART.
+      </p>
+
+      <div className="memories-carousel">
+        <figure className="memories-slide">
+          <img
+            src={memory.photo}
+            alt={memory.alt}
+            className="memories-photo"
+          />
+
+          <figcaption className="memories-caption" aria-live="polite">
+            <span className="memories-count">
+              {current + 1} / {memories.length}
+            </span>
+            <p>{memory.caption}</p>
+          </figcaption>
+        </figure>
+
+        <button
+          type="button"
+          className="memories-arrow memories-prev"
+          onClick={() => changePhoto(-1)}
+          aria-label="Previous memory"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5L8 12L15 19" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          className="memories-arrow memories-next"
+          onClick={() => changePhoto(1)}
+          aria-label="Next memory"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5L16 12L9 19" />
+          </svg>
+        </button>
+      </div>
+
+      <div className="memories-dots" role="group" aria-label="Choose a memory">
+        {memories.map((item, index) => (
+          <button
+            key={item.photo}
+            type="button"
+            className={`memories-dot ${index === current ? "is-active" : ""}`}
+            onClick={() => setCurrent(index)}
+            aria-label={`Show memory ${index + 1}`}
+            aria-pressed={index === current}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function Members() {
   const members: Member[] = [
@@ -141,8 +257,8 @@ export function Members() {
     {
       name: "Bryan Nathalia",
       role: "Instructor/PhD Candidate",
-      photoUrl: "/img/members/",
-      bio: "gg",
+      photoUrl: bryanPhoto,
+      bio: "Bryan is a PhD candidate in TU/e’s Synthetic Biology group and the lab mother of our iGEM family. He taught us how to culture cells, helped us plan and carry out experiments, and kept us on track when the lab got busy. He also made sure we had what we needed to keep going, including the supplies we had inevitably forgotten to order. Outside the lab, Bryan is an avid David Bowie fan. We are incredibly grateful for his patience and guidance, this project would not have been possible without him. ",
       email: "b.l.nathalia@tue.nl",
       linkedinUrl: "https://www.linkedin.com/in/bryan-nathalia/",
     },
@@ -150,17 +266,17 @@ export function Members() {
     {
       name: "Daniel Lorenzo García",
       role: "Instructor/PhD Candidate",
-      photoUrl: "/img/members/",
-      bio: "gg",
+      photoUrl: daniPhoto,
+      bio: "Dani is a PhD candidate in TU/e’s Synthetic Biology group and the fun uncle every lab family needs. He has spent many afternoons supervising our experiments, answering questions and showing us the little shortcuts that make lab life easier. When he is away from the bench, he enjoys hiking and dancing. We are so grateful for his generosity with his time and knowledge, this project would not have been possible without him. ",
       email: "d.lorenzo.garcia@tue.nl",
-      linkedinUrl: "",
+      linkedinUrl: "https://www.linkedin.com/in/dlorenzoga/?locale=es",
     },
 
     {
       name: "Maik Derks",
       role: "Instructor/Post Doc",
-      photoUrl: "/img/members/",
-      bio: " ",
+      photoUrl: maikPhoto,
+      bio: "Maik is a postdoctoral researcher in TU/e’s Synthetic Biology group and our team’s lab father. His knowledge has been invaluable, especially when we were designing our cloning strategy and working through the experiments. He can help untangle a complicated lab problem and deliver a wonderfully bad dad joke in the same conversation. We are hugely grateful for the time and expertise he has shared with us, this project would not have been possible without him. ",
       email: "m.g.n.derks@tue.nl",
       linkedinUrl: "https://www.linkedin.com/in/maik-derks/",
     },
@@ -210,7 +326,8 @@ export function Members() {
               ))}
             </div>
           </div>
-        ))}      
+        ))}
+        <MemoriesCarousel />      
       </article>
     
     </div>

@@ -15,6 +15,7 @@ import {
   Results,
   Model,
   Contribution,
+  Implementation,
   Software,
 
   //Wet Lab
@@ -90,6 +91,13 @@ const Pages: (Page | Folder)[] = [
         title: "Contribution",
         path: "/contribution",
         component: Contribution,
+      },
+
+      {
+        name: "Implementation",
+        title: "Implementation",
+        path: "/implementation",
+        component: Implementation,
       },
     ],
   },
@@ -187,7 +195,7 @@ const Pages: (Page | Folder)[] = [
   },
 
   {
-    name: "Members",
+    name: "Team",
     title: "Meet Our Team",
     path: "/team",
     component: Members,

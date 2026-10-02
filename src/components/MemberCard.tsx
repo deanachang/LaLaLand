@@ -142,7 +142,7 @@ export function MemberCard({
                   )}
 
                   <span className="member-back-eyebrow">
-                    Meet the team
+                    Meet {member.name}
                   </span>
                 </div>
 
