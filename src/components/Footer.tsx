@@ -112,6 +112,69 @@ export function Footer() {
                     >
                       <img src={`${import.meta.env.BASE_URL}images/idt.png`} alt="IDT"/>
                     </a>
+
+                    <a 
+                      href="https://www.lonza.com/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/lonza.png`} alt="Lonza"/>
+                    </a>
+
+                    <a 
+                      href="https://www.cellsignal.com/?srsltid=AU7gw4Vj-2wAS3TXiHZrFNDnr6q5PdFoYgD6cz1IM4JlKwpDgpftONiW"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/cst.png`} alt="Cell Signaling Technologies"/>
+                    </a>
+
+                    <a 
+                      href="https://basicpharma.nl/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/basicpharma.jpg`} alt="Basic Pharma"/>
+                    </a>
+
+                    <a 
+                      href="https://www.sanbio.nl/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/sanbio.png`} alt="Sanbio"/>
+                    </a>
+
+                    <a 
+                      href="https://www.biorender.com/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/biorender.png`} alt="Biorender"/>
+                    </a>
+
+                    <a 
+                      href="http://thermofisher.com/nl/en/home.html"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/thermofisher.jpg`} alt="Thermofisher Scientific"/>
+                    </a>
+
+                    <a 
+                      href="https://www.acrobiosystems.com/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/acro.png`} alt="ACRO biosystems"/>
+                    </a>
                   </div>
 
                   {/* Identical duplicate group for continuous movement */}
@@ -204,6 +267,76 @@ export function Footer() {
                       tabIndex={-1}
                     >
                       <img src={`${import.meta.env.BASE_URL}images/idt.png`} alt="IDT"/>
+                    </a>
+
+                    <a 
+                      href="https://www.lonza.com/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/lonza.png`} alt="Lonza"/>
+                    </a>
+
+                    <a 
+                      href="https://www.cellsignal.com/?srsltid=AU7gw4Vj-2wAS3TXiHZrFNDnr6q5PdFoYgD6cz1IM4JlKwpDgpftONiW"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/cst.png`} alt="Cell Signaling Technologies"/>
+                    </a>
+
+                    <a 
+                      href="https://basicpharma.nl/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/basicpharma.jpg`} alt="Basic Pharma"/>
+                    </a>
+
+                    <a 
+                      href="https://www.sanbio.nl/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/sanbio.png`} alt="Sanbio"/>
+                    </a>
+
+                    <a 
+                      href="https://www.biorender.com/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/biorender.png`} alt="Biorender"/>
+                    </a>
+
+                    <a 
+                      href="http://thermofisher.com/nl/en/home.html"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/thermofisher.jpg`} alt="Thermofisher Scientific"/>
+                    </a>
+
+                    <a 
+                      href="https://www.acrobiosystems.com/"
+                      className="sponsor-card"
+                      target="_blank"
+                      rel="noreferrer"
+                      tabIndex={-1}
+                    >
+                      <img src={`${import.meta.env.BASE_URL}images/acro.png`} alt="ACRO biosystems"/>
                     </a>
                   </div>
                 </div>

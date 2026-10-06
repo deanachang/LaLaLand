@@ -95,7 +95,7 @@
     grid-template-columns: minmax(0, 1fr) clamp(240px, 26vw, 340px);
     grid-template-rows: minmax(0, 1fr);
     gap: calc(var(--gap) * 1.5);
-    align-items: center;
+    align-items: start;
     opacity: 0;
     transform: scale(0.97);
     transition: opacity 0.8s ease, transform 0.8s ease;
@@ -112,7 +112,7 @@
     min-height: 0;
     container-type: size;
     display: grid;
-    place-items: center;
+    place-items: start center;
 }
 
 .world-map {
@@ -241,37 +241,67 @@
     color: var(--problem-muted);
 }
 
-.map-chips {
+.map-cta {
+    position: absolute;
+    left: 3%;
+    bottom: 6%;
+    z-index: 5;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-}
-
-.map-chip {
-    padding: 0.35rem 0.7rem;
-    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.6em 1.1em;
     border-radius: 999px;
-    background: transparent;
-    color: var(--problem-text);
-    font: inherit;
-    font-size: 0.78rem;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
+    background: var(--problem-panel);
+    color: #fff;
+    font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+    font-size: clamp(0.9rem, min(1.6vw, 2.4vh), 1.25rem);
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 8px 20px rgba(172, 37, 56, 0.35);
+    transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-.map-chip:hover {
-    background: color-mix(in srgb, var(--c) 18%, transparent);
+.map-cta-dot {
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: #fff;
+    animation: cta-ping 1.6s ease-out infinite;
 }
 
-.map-chip.active {
-    background: var(--c);
-    color: #15172a;
+@keyframes cta-bob {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -5px; }
+}
+
+@keyframes cta-ping {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8); }
+    100% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
+}
+
+/* Hide the label after the first click */
+.world-map.touched .map-cta {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+/* Continents glow one by one until the first click */
+.continent-art.tease {
+    filter: brightness(1.15) drop-shadow(0 0 12px rgba(172, 37, 56, 0.6));
+}
+
+.continent.tease circle {
+    fill: color-mix(in srgb, var(--c) 70%, transparent);
+}
+
+/* Make the panel hint stand out more */
+.map-hint {
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: clamp(0.85rem, min(1.1vw, 2vh), 1rem);
     font-weight: 600;
-}
-
-.map-chip:focus-visible {
-    outline: 2px solid var(--c);
-    outline-offset: 2px;
 }
 
 /* =========================================================
@@ -465,16 +495,6 @@
     .map-hint {
         display: none;
     }
-
-    .map-chips {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-
-    .map-chip {
-        flex: none;
-    }
 }
 
 /* ---------- Respect reduced motion ---------- */
@@ -488,7 +508,9 @@
 
     .pill-body,
     .map-panel-stats,
-    .problem-box.rattle {
+    .problem-box.rattle,
+    .map-cta,
+    .map-cta-dot {
         animation: none;
     }
 }
@@ -504,8 +526,6 @@
     --color-stat-value: #ffffff;      
     --color-stat-label: #ffe9e6;  
     --color-hint: #ffd5cf;       
-    --color-chip-text: #ffffff;  
-    --color-chip-active-text: #121a4d;
 
     --color-pill-label: #121a4d;      /* text under each pill */
     --color-pill-label-bg: rgba(255, 255, 255, 0.85);
@@ -524,8 +544,6 @@
 .map-stat-value { color: var(--color-stat-value); }
 .map-stat-label { color: var(--color-stat-label); }
 .map-hint { color: var(--color-hint); }
-.map-chip { color: var(--color-chip-text); }
-.map-chip.active { color: var(--color-chip-active-text); }
 
 .problem-line {
     font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;

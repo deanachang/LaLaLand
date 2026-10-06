@@ -127,6 +127,8 @@ export function Problem() {
     const [selected, setSelected] = useState<RegionId>("world");
     const [hovered, setHovered] = useState<ContinentId | null>(null);
     const hitMaps = useRef<Partial<Record<ContinentId, HitMap>>>({});
+    const [touched, setTouched] = useState(false);
+    const [teaseIndex, setTeaseIndex] = useState(0);
 
     useEffect(function () {
         const section = sectionRef.current;
@@ -181,6 +183,14 @@ export function Problem() {
     }, []);
 
     useEffect(function () {
+        if (touched) { return; }
+        const timer = setInterval(function () {
+            setTeaseIndex(function (i) { return (i + 1) % CONTINENT_IDS.length; });
+        }, 900);
+        return function () { clearInterval(timer); };
+    }, [touched]);
+
+    useEffect(function () {
         if (MAP_ART === null) { return; }
         const art = MAP_ART;
         let cancelled = false;
@@ -229,16 +239,23 @@ export function Problem() {
     }
 
     function continentClass(id: ContinentId) {
-        return "continent" + (id === selected ? " lit" : "") + (id === hovered ? " hover" : "");
+        const teasing = !touched && hovered === null && CONTINENT_IDS[teaseIndex] === id;
+        return "continent"
+            + (id === selected ? " lit" : "")
+            + (id === hovered ? " hover" : "")
+            + (teasing ? " tease" : "");
     }
 
     const region = regionById(selected);
     const ratio = MAP_ART ? MAP_ART.ratio : MAP_WIDTH / MAP_HEIGHT;
     const mapClass =
-        "world-map" + (selected !== "world" ? " has-active" : "") + (hovered ? " is-hovering" : "");
+        "world-map"
+        + (selected !== "world" ? " has-active" : "")
+        + (hovered ? " is-hovering" : "")
+        + (touched ? " touched" : "");
 
     return (
-        <section className="home-problem" ref={sectionRef}>
+        <section className="home-problem" ref={sectionRef} data-mood="alarm">
             <div className="home-problem-screen">
 
                 {/* ---------- FRAME 1: map ---------- */}
@@ -261,7 +278,10 @@ export function Problem() {
                                 onPointerLeave={function () { setHovered(null); }}
                                 onClick={function (e) {
                                     const id = continentUnder(e);
-                                    if (id !== null) { choose(id); }
+                                    if (id !== null) {
+                                        choose(id);
+                                        setTouched(true);
+                                    }
                                 }}
                                 aria-hidden="true"
                             >
@@ -288,6 +308,10 @@ export function Problem() {
                                         })}
                                     </svg>
                                 )}
+                                <div className="map-cta">
+                                    <span className="map-cta-dot"></span>
+                                    Click a continent
+                                </div>
                             </div>
                         </div>
 
@@ -304,24 +328,6 @@ export function Problem() {
                                 })}
                             </div>
 
-                            <p className="map-hint">Tap a continent to see its numbers.</p>
-
-                            <div className="map-chips">
-                                {REGIONS.map(function (r) {
-                                    return (
-                                        <button
-                                            key={r.id}
-                                            type="button"
-                                            className={"map-chip" + (r.id === selected ? " active" : "")}
-                                            style={{ "--c": r.color } as CSSProperties}
-                                            aria-pressed={r.id === selected}
-                                            onClick={function () { setSelected(r.id); }}
-                                        >
-                                            {r.name}
-                                        </button>
-                                    );
-                                })}
-                            </div>
                         </aside>
                     </div>
                 </div>

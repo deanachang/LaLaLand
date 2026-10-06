@@ -219,9 +219,9 @@
   transition: stroke 0.5s;
 }
 
-[data-mood="alarm"] .ecg-live { stroke: #E5484D; }
+[data-mood="alarm"] .ecg-live { stroke: #AC2538; }
 [data-mood="drug"]  .ecg-live { stroke: #56607A; }
-[data-mood="hope"]  .ecg-live { stroke: #6E56CF; }
+[data-mood="hope"]  .ecg-live { stroke: #0A1750; }
 
 
 /* Mobile: search icon on the right, next to the hamburger */

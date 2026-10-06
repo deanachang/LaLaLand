@@ -53,7 +53,7 @@ export function Hero() {
     }, []);
 
     return(
-        <section className="home-hero" ref={heroRef}>
+        <section className="home-hero" ref={heroRef} data-mood="hope">
             { /* screen that sticks */ }
             <div className="home-hero-screen">
             {/* 1. we are RESTART */}
