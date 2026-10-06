@@ -33,7 +33,7 @@ div:has(> #content) {
         clamp(1.5rem, 5vw, 3.5rem)
         clamp(1.25rem, 5vw, 4rem);
 
-    background-color: rgb(251, 248, 238) !important;
+    background-color: #fbf8ee !important;
     border-radius: clamp(1rem, 2vw, 1.4rem);
 
     box-sizing: border-box;

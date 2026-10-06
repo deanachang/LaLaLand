@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import TableOfContents from "../components/Sidebar";
 import "./universal.css";
 import "./protocol.css";
+import PdfEmbed from "../components/pdfEmbed";
 
 type ProtocolProps = {
   title: string;
@@ -19,6 +20,7 @@ function Protocol({ title, children }: ProtocolProps) {
     </details>
   );
 }
+
 
 export function Experiments() {
   // Open a collapsed protocol when its sidebar link is clicked.
@@ -47,25 +49,11 @@ export function Experiments() {
         <h2>Lab protocols</h2>
         <p>Click a protocol to expand it.</p>
 
-        <Protocol title="Cloning">
-          <h4>Materials</h4>
-          <ul>
-            <li>Backbone plasmid</li>
-            <li>Restriction enzymes</li>
-          </ul>
-          <h4>Steps</h4>
-          <ol>
-            <li>Digest the backbone.</li>
-            <li>Ligate the insert.</li>
-          </ol>
-        </Protocol>
-
-        <Protocol title="Virus production (transfection)">
-          <p>Three-plasmid system into HEK293T…</p>
-        </Protocol>
-
-        <Protocol title="Transduction">
-          <p>…</p>
+        <Protocol title="Cell Passaging">
+          <PdfEmbed
+            src="/tu-eindhoven/Cell%20passaging%20protocol.pdf"
+            title="Cell Passaging"
+          />
         </Protocol>
       </article>
     </div>

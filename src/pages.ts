@@ -1,10 +1,17 @@
 import members from "./assets/members-banner.png";
 import sdg from "./assets/sdg-banner.png";
 
-import sketch from "./assets/sketch1.png"; 
-import proto from "./assets/protp.jpeg";
-import hp from "./assets/hp.jpg";
-import entre from "./assets/entre.jpg";
+import hp from "./assets/hp.png";
+import entre from "./assets/entre.png";
+import contri from "./assets/Untitled46.png";
+import results from "./assets/Untitled47.png";
+import safe from "./assets/Untitled43.png";
+import eng from "./assets/Untitled45.png";
+import edu from "./assets/Untitled44.png";
+import note from "./assets/Untitled49.png";
+import project from "./assets/Untitled48.png";
+import inclu from "./assets/Untitled51.png";
+import model from "./assets/Untitled50.png";
 
 import {
   Home, 
@@ -75,15 +82,17 @@ const Pages: (Page | Folder)[] = [
     folder: [
       {
         name: "Description",
-        title: "Project Description",
+        title: "Description",
         path: "/description",
         component: Description,
+        backgroundImage: project,
       },
       {
         name: "Engineering",
-        title: "Engineering Success",
+        title: "Engineering",
         path: "/engineering",
         component: Engineering,
+        backgroundImage: eng,
       },
 
       {
@@ -91,6 +100,7 @@ const Pages: (Page | Folder)[] = [
         title: "Contribution",
         path: "/contribution",
         component: Contribution,
+        backgroundImage: contri,
       },
 
       {
@@ -110,6 +120,7 @@ const Pages: (Page | Folder)[] = [
         title: "Notebook",
         path: "/notebook",
         component: Notebook,
+        backgroundImage: note,
       },
 
       {
@@ -117,7 +128,6 @@ const Pages: (Page | Folder)[] = [
         title: "Protocols",
         path: "/experiments",
         component: Experiments,
-        backgroundImage: sketch,
       },
 
       {
@@ -125,7 +135,7 @@ const Pages: (Page | Folder)[] = [
         title: "Safety",
         path: "/safety-and-security",
         component: SafetyAndSecurity,
-        backgroundImage: proto,
+        backgroundImage: safe,
       },
 
       {
@@ -133,13 +143,15 @@ const Pages: (Page | Folder)[] = [
         title: "Results",
         path: "/results",
         component: Results,
+        backgroundImage: results,
       },
 
       {
         name: "Model",
-        title: "Model",
+        title: "Modeling",
         path: "/model",
         component: Model,
+        backgroundImage: model,
       },
 
     ],
@@ -169,12 +181,14 @@ const Pages: (Page | Folder)[] = [
         title: "Education",
         path: "/education",
         component: Education,
+        backgroundImage: edu,
       },
       {
         name: "Inclusivity",
-        title: "Diversity and Inclusion",
+        title: "Inclusivity",
         path: "/inclusivity",
         component: Inclusivity,
+        backgroundImage: inclu,
       },
       {
         name: "SDGs",
@@ -188,7 +202,7 @@ const Pages: (Page | Folder)[] = [
   },
 
   {
-    name: "Parts Collection",
+    name: "★ Parts Collection",
     title: "Parts Collection",
     path: "/parts",
     component: Parts,

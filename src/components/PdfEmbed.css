@@ -1,0 +1,13 @@
+.pdf-embed {
+  margin: 1.5rem 0;
+  width: 100%;
+  aspect-ratio: 8.5 / 11;
+  max-height: 80vh;
+}
+.pdf-embed object { display: block; }
+.pdf-embed figcaption { margin-top: 0.5rem; font-size: 0.9rem; }
+
+@media (max-width: 640px) {
+  .pdf-embed { aspect-ratio: auto; height: auto; }
+  .pdf-embed object { height: 60vh; }
+}

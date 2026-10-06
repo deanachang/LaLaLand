@@ -2,10 +2,15 @@
 
 #content .protocol {
     margin: 0 0 0.75rem;
-    border: 1px solid rgba(10, 23, 80, 0.15);
+    border: 1px solid #c74c5c63;
     border-radius: 0.75rem;
-    background-color: rgba(10, 23, 80, 0.02);
+    background-color: rgb(251, 248, 238);
     overflow: hidden;
+    transition: border-color 0.15s ease;
+}
+
+#content .protocol[open] {
+    border-color: rgba(172, 37, 56, 0.2);   /* #AC2538 @ 20% */
 }
 
 #content .protocol > summary {
@@ -17,15 +22,21 @@
     cursor: pointer;
     list-style: none;
     user-select: none;
+    transition: background-color 0.15s ease;
 }
 
 #content .protocol > summary::-webkit-details-marker {
     display: none;
 }
 
-#content .protocol > summary:hover,
+/* Hover = sidebar hover */
+#content .protocol > summary:hover {
+    background-color: #fee8e7c6;
+}
+
+/* Open = sidebar active */
 #content .protocol[open] > summary {
-    background-color: rgba(10, 23, 80, 0.05);
+    background-color: #fee7e7;
 }
 
 /* Override the big global h2/h3 sizing for the summary heading */
@@ -33,28 +44,39 @@
     margin: 0;
     font-size: 1.15rem;
     font-weight: 600;
-    color: #0a1750;
+    color: #1a1a19;
     scroll-margin-top: 100px;   /* lands below the navbar on #link jumps */
+    transition: color 0.15s ease;
 }
 
+#content .protocol[open] .protocol-title {
+    color: #AC2538;
+}
+
+/* Chevron behaves like the sidebar dot: grey → #c74c5d → #AC2538 */
 #content .protocol-icon {
     flex: none;
     width: 0.6rem;
     height: 0.6rem;
-    border-right: 2px solid #0a1750;
-    border-bottom: 2px solid #0a1750;
+    border-right: 2px solid #c74c5c63;
+    border-bottom: 2px solid #c74c5c63;
     transform: rotate(45deg);
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.15s ease;
+}
+
+#content .protocol > summary:hover .protocol-icon {
+    border-color: #c74c5d;
 }
 
 #content .protocol[open] .protocol-icon {
+    border-color: #AC2538;
     transform: rotate(-135deg);
 }
 
 #content .protocol-body {
     padding: 1rem 1.25rem 1.25rem;
-    border-top: 1px solid rgba(10, 23, 80, 0.12);
-    color: #0a1750;
+    border-top: 1px solid rgba(172, 37, 56, 0.12);
+    color: #4a4848;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 1.05rem;
     line-height: 1.6;
@@ -65,7 +87,7 @@
     margin: 1.25rem 0 0.4rem;
     font-size: 1.05rem;
     font-weight: 600;
-    color: #0a1750;
+    color: #AC2538;
 }
 
 #content .protocol-h:first-child {
@@ -79,6 +101,10 @@
 
 #content .protocol-body li {
     margin-bottom: 0.35rem;
+}
+
+#content .protocol-body li::marker {
+    color: #c74c5d;
 }
 
 /* Page title (h1) — the global rules only cover h1/h2/h3 sizing, so keep it explicit */

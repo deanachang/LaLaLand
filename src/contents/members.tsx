@@ -2,7 +2,7 @@ import { useState } from "react";
 import TableOfContents from "../components/Sidebar";
 import { Member, MemberCard } from "../components/MemberCard";
 import toinePhoto from "../assets/members/toine.JPG";
-import janaPhoto from "../assets/members/jana.JPG";
+//import janaPhoto from "../assets/members/jana.JPG";
 import gonzaloPhoto from "../assets/members/gonzalo.JPG";
 import guulPhoto from "../assets/members/guul.JPG";
 import heliaPhoto from "../assets/members/helia.JPG";
@@ -146,7 +146,7 @@ export function Members() {
       name: "Jana Stojanović",
       role: "Lab Captain",
       tags: ["Wetlab"],
-      photoUrl: janaPhoto,
+      photoUrl: "/assets/members/",
       bio: "Hi Queens! \n\nI’m Jana, this year’s Lab Captain and proud mother of billions of cells. My main job is looking after my babies (our cells, and occasionally my teammates) and making sure things run smoothly in the lab. \n\nWith a background in chemical engineering and chemistry, iGEM has been a big jump into unfamiliar biology. But the lab has always felt like my safe space, so I was excited to dive in. \n\nWhen I’m not in the lab, I’m probably thinking about what we could try next, following the latest F1 race, discovering a new sport to watch or play, or planning an event or trip with friends and family.",
       email: "j.stojanovic@student.tue.nl",
       linkedinUrl: "https://www.linkedin.com/in/jana-stojanovic-200a27411/",
